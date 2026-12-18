@@ -1,0 +1,830 @@
+/* ==================================================
+   CLÉ D’ADRESSE — STYLES COMMUNS ET ACCUEIL
+   ================================================== */
+
+:root {
+  --ca-petrol: #173f49;
+  --ca-petrol-dark: #10313a;
+  --ca-copper: #ba7954;
+  --ca-copper-dark: #9c5c39;
+  --ca-ivory: #faf7f2;
+  --ca-sand: #eee5d8;
+  --ca-text: #263b40;
+  --ca-muted: #737878;
+  --ca-border: #e8dfd5;
+  --ca-white: #ffffff;
+}
+
+.ca-site {
+  margin: 0;
+  color: var(--ca-text);
+  font-family: "Manrope", sans-serif;
+  background: var(--ca-ivory);
+}
+
+.ca-site *,
+.ca-site *::before,
+.ca-site *::after {
+  box-sizing: border-box;
+}
+
+.ca-site img {
+  max-width: 100%;
+}
+
+.ca-site [id] {
+  scroll-margin-top: 20px;
+}
+
+.ca-container {
+  max-width: 1240px;
+  padding-right: 26px;
+  padding-left: 26px;
+}
+
+/* Logo */
+
+.ca-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  color: var(--ca-petrol);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ca-brand:hover {
+  color: var(--ca-petrol);
+}
+
+.ca-brand-icon {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 41px;
+  color: var(--ca-copper);
+}
+
+.ca-brand-icon .bi-house-door {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  font-size: 35px;
+}
+
+.ca-brand-icon .bi-key {
+  position: absolute;
+  right: -2px;
+  bottom: -5px;
+  padding-left: 3px;
+  font-size: 28px;
+  line-height: 1;
+  background: var(--ca-white);
+}
+
+/* Navbar */
+
+.ca-header {
+  background: var(--ca-white);
+  border-bottom: 1px solid #f0ebe5;
+}
+
+.ca-header .navbar {
+  min-height: 76px;
+  padding: 12px 0;
+}
+
+.ca-nav-links {
+  gap: 22px;
+}
+
+.ca-nav-links .nav-link {
+  position: relative;
+  padding: 10px 0 !important;
+  color: var(--ca-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ca-nav-links .nav-link:hover,
+.ca-nav-links .nav-link.active {
+  color: var(--ca-copper-dark);
+}
+
+.ca-nav-links .nav-link.active::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 2px;
+  background: var(--ca-copper);
+  content: "";
+}
+
+.ca-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ca-login-link {
+  color: var(--ca-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ca-login-link:hover {
+  color: var(--ca-copper-dark);
+}
+
+.ca-menu-toggle {
+  padding: 4px 8px;
+  color: var(--ca-petrol);
+  border: 1px solid var(--ca-border);
+  border-radius: 7px;
+}
+
+.ca-menu-toggle i {
+  font-size: 25px;
+}
+
+/* Boutons */
+
+.ca-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 43px;
+  padding: 11px 20px;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  cursor: pointer;
+}
+
+.ca-button-primary {
+  color: var(--ca-white);
+  background: var(--ca-petrol);
+  border-color: var(--ca-petrol);
+}
+
+.ca-button-primary:hover {
+  color: var(--ca-white);
+  background: var(--ca-petrol-dark);
+  border-color: var(--ca-petrol-dark);
+}
+
+.ca-button-light {
+  color: var(--ca-petrol);
+  background: var(--ca-ivory);
+}
+
+.ca-button-light:hover {
+  color: var(--ca-petrol);
+  background: var(--ca-sand);
+}
+
+.ca-button-small {
+  min-height: 36px;
+  padding: 8px 15px;
+  font-size: 12px;
+}
+
+/* Hero */
+
+.ca-hero {
+  padding: 76px 0 27px;
+  color: var(--ca-white);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(10, 27, 31, 0.68) 0%,
+      rgba(10, 27, 31, 0.32) 48%,
+      rgba(10, 27, 31, 0.03) 100%
+    ),
+    url("../images/hero-logement.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.ca-hero-content {
+  max-width: 660px;
+  padding-bottom: 75px;
+}
+
+.ca-hero h1 {
+  margin: 0 0 19px;
+  color: var(--ca-white);
+  font-size: clamp(34px, 4.2vw, 57px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  line-height: 1.12;
+}
+
+.ca-hero-content > p {
+  max-width: 530px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* Recherche */
+
+.ca-search-panel {
+  padding: 21px 23px;
+  color: var(--ca-text);
+  background: var(--ca-white);
+  border-radius: 14px;
+  box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+}
+
+.ca-search-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ca-petrol);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ca-search-input {
+  min-height: 43px;
+  padding: 10px 12px;
+  color: var(--ca-text);
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  background-color: var(--ca-white);
+  border: 1px solid #cbd0d1;
+  border-radius: 7px;
+}
+
+select.ca-search-input {
+  padding-right: 33px;
+}
+
+.ca-search-input::placeholder {
+  color: #929897;
+}
+
+.ca-search-input:focus {
+  border-color: var(--ca-petrol);
+  box-shadow: 0 0 0 3px rgba(23, 63, 73, 0.1);
+}
+
+.ca-search-button {
+  width: 100%;
+}
+
+/* Titres communs */
+
+.ca-eyebrow {
+  margin: 0 0 9px;
+  color: var(--ca-copper-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.ca-section-title {
+  margin: 0;
+  color: var(--ca-petrol);
+  font-size: clamp(25px, 2.6vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.25;
+}
+
+.ca-text-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  color: var(--ca-copper-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ca-text-link:hover {
+  color: var(--ca-copper);
+  text-decoration: underline;
+}
+
+/* À propos */
+
+.ca-about {
+  padding: 46px 0;
+  background: #f0e8de;
+}
+
+.ca-about-photo {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.ca-about-content {
+  padding-left: 10px;
+}
+
+.ca-about-description {
+  margin: 16px 0 22px;
+  color: #626b6c;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.ca-about-benefits {
+  display: flex;
+  gap: 20px;
+}
+
+.ca-about-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+}
+
+.ca-about-benefits > div + div {
+  padding-left: 20px;
+  border-left: 1px solid #cebaaa;
+}
+
+.ca-about-benefits i {
+  color: var(--ca-petrol);
+  font-size: 30px;
+}
+
+.ca-about-benefits span {
+  color: var(--ca-petrol);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* Annonces */
+
+.ca-listings {
+  padding: 45px 0;
+}
+
+.ca-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.ca-property-card {
+  height: 100%;
+  overflow: hidden;
+  background: var(--ca-white);
+  border: 1px solid var(--ca-border);
+  border-radius: 13px;
+  box-shadow: 0 5px 15px rgba(37, 46, 44, 0.04);
+}
+
+.ca-property-photo-wrap {
+  position: relative;
+}
+
+.ca-property-photo {
+  display: block;
+  width: 100%;
+  height: 255px;
+  object-fit: cover;
+}
+
+.ca-favorite {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  color: var(--ca-petrol);
+  font-size: 18px;
+  text-decoration: none;
+  background: var(--ca-white);
+  border-radius: 50%;
+}
+
+.ca-favorite:hover {
+  color: var(--ca-copper-dark);
+  background: var(--ca-ivory);
+}
+
+.ca-property-content {
+  padding: 17px 19px;
+}
+
+.ca-property-type {
+  display: inline-block;
+  padding: 3px 11px;
+  color: var(--ca-copper-dark);
+  font-size: 11px;
+  font-weight: 600;
+  background: #f1e6dc;
+  border-radius: 20px;
+}
+
+.ca-property-content h3 {
+  margin: 10px 0 7px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.ca-property-content h3 a {
+  color: var(--ca-petrol);
+  text-decoration: none;
+}
+
+.ca-property-content h3 a:hover {
+  color: var(--ca-copper-dark);
+}
+
+.ca-property-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 15px;
+  color: var(--ca-muted);
+  font-size: 12px;
+}
+
+.ca-property-location i {
+  color: var(--ca-copper);
+}
+
+.ca-property-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 17px;
+  font-size: 12px;
+}
+
+.ca-property-features > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ca-property-features > span + span {
+  padding-left: 17px;
+  border-left: 1px solid #d8d5cf;
+}
+
+.ca-property-features i {
+  color: var(--ca-muted);
+  font-size: 16px;
+}
+
+.ca-property-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #e4d3c7;
+}
+
+.ca-property-price strong,
+.ca-property-price small {
+  display: block;
+}
+
+.ca-property-price strong {
+  color: var(--ca-copper-dark);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.ca-property-price strong span {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ca-property-price small {
+  margin-top: 3px;
+  color: var(--ca-muted);
+  font-size: 11px;
+}
+
+/* Étapes */
+
+.ca-steps {
+  padding: 35px 0 43px;
+  background: var(--ca-white);
+}
+
+.ca-steps-row {
+  position: relative;
+  margin-top: 25px;
+}
+
+.ca-steps-row::before {
+  position: absolute;
+  top: 21px;
+  right: 16.66%;
+  left: 16.66%;
+  height: 1px;
+  background: #d7af96;
+  content: "";
+}
+
+.ca-step {
+  position: relative;
+  text-align: center;
+}
+
+.ca-step-number {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 13px;
+  color: var(--ca-copper-dark);
+  font-size: 15px;
+  font-weight: 800;
+  background: var(--ca-ivory);
+  border: 1px solid var(--ca-copper);
+  border-radius: 50%;
+}
+
+.ca-step h3 {
+  margin: 0 0 8px;
+  color: var(--ca-petrol);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ca-step p {
+  max-width: 260px;
+  margin: 0 auto;
+  color: var(--ca-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Invitation */
+
+.ca-cta {
+  padding: 26px 0;
+  color: var(--ca-white);
+  background: var(--ca-petrol);
+}
+
+.ca-cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.ca-cta h2 {
+  margin: 0 0 7px;
+  color: var(--ca-white);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.ca-cta p {
+  margin: 0;
+  color: #dce7e8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ca-cta .ca-button {
+  flex-shrink: 0;
+}
+
+/* Footer */
+
+.ca-footer {
+  padding: 30px 0 0;
+  background: var(--ca-ivory);
+}
+
+.ca-footer .ca-brand {
+  font-size: 22px;
+}
+
+.ca-footer .ca-brand-icon .bi-key {
+  background: var(--ca-ivory);
+}
+
+.ca-footer-tagline {
+  margin: 12px 0 0;
+  color: var(--ca-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ca-footer h2 {
+  margin: 0 0 12px;
+  color: var(--ca-petrol);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ca-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-footer li {
+  margin-bottom: 7px;
+  color: var(--ca-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ca-footer li a {
+  color: var(--ca-muted);
+  text-decoration: none;
+}
+
+.ca-footer li a:hover {
+  color: var(--ca-copper-dark);
+}
+
+.ca-footer li i {
+  margin-right: 7px;
+  color: var(--ca-petrol);
+}
+
+.ca-footer-bottom {
+  margin-top: 24px;
+  padding: 13px 0;
+  color: var(--ca-muted);
+  font-size: 10px;
+  text-align: center;
+  border-top: 1px solid #d8bba7;
+}
+
+/* Accessibilité */
+
+.ca-site a:focus-visible,
+.ca-site button:focus-visible {
+  outline: 2px solid var(--ca-copper);
+  outline-offset: 4px;
+}
+
+/* Tablette */
+
+@media (max-width: 991.98px) {
+  .ca-nav-links {
+    gap: 4px;
+    margin-top: 15px;
+  }
+
+  .ca-nav-links .nav-link.active::after {
+    right: auto;
+    width: 35px;
+  }
+
+  .ca-nav-actions {
+    margin: 12px 0 8px;
+  }
+
+  .ca-hero {
+    padding-top: 55px;
+  }
+
+  .ca-hero-content {
+    padding-bottom: 50px;
+  }
+
+  .ca-about-content {
+    padding-left: 0;
+  }
+
+  .ca-about-photo {
+    height: 350px;
+  }
+
+  .ca-property-photo {
+    height: 230px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+  .ca-container {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+
+  .ca-brand {
+    font-size: 21px;
+  }
+
+  .ca-hero {
+    background-position: 60% center;
+  }
+
+  .ca-hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .ca-hero-content > p {
+    font-size: 15px;
+  }
+
+  .ca-search-panel {
+    padding: 20px;
+  }
+
+  .ca-about,
+  .ca-listings {
+    padding: 35px 0;
+  }
+
+  .ca-about-photo {
+    height: 260px;
+  }
+
+  .ca-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .ca-property-photo {
+    height: 250px;
+  }
+
+  .ca-steps-row::before {
+    display: none;
+  }
+
+  .ca-step {
+    padding-top: 8px;
+  }
+
+  .ca-cta-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ca-cta h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .ca-about-benefits {
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .ca-about-benefits > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ca-property-content {
+    padding: 16px;
+  }
+
+  .ca-property-bottom {
+    flex-wrap: wrap;
+  }
+
+  .ca-property-photo {
+    height: 215px;
+  }
+}

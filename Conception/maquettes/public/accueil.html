@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Clé d’Adresse — Votre prochain logement</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-site">
+
+  <!-- NAVBAR -->
+  <header class="ca-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container ca-container">
+
+        <a class="navbar-brand ca-brand" href="accueil.html">
+          <span class="ca-brand-icon" aria-hidden="true">
+            <i class="bi bi-house-door"></i>
+            <i class="bi bi-key"></i>
+          </span>
+
+          <span>Clé d’Adresse</span>
+        </a>
+
+        <button
+          class="navbar-toggler ca-menu-toggle"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navigation"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Afficher le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+
+          <ul class="navbar-nav mx-auto ca-nav-links">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                href="accueil.html"
+                aria-current="page"
+              >
+                Accueil
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#apropos">
+                À propos
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="annonces.html">
+                Les annonces
+              </a>
+            </li>
+          </ul>
+
+          <div class="ca-nav-actions">
+            <a href="connexion.html" class="ca-login-link">
+              Connexion
+            </a>
+
+            <a
+              href="inscription.html"
+              class="ca-button ca-button-primary ca-button-small"
+            >
+              Créer un compte
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="ca-hero" aria-labelledby="titre-accueil">
+      <div class="container ca-container">
+
+        <div class="ca-hero-content">
+          <h1 id="titre-accueil">
+            Votre prochaine<br>
+            adresse commence ici.
+          </h1>
+
+          <p>
+            Découvrez des logements à louer et trouvez
+            celui qui vous ressemble.
+          </p>
+        </div>
+
+        <!-- RECHERCHE -->
+        <form
+          action="annonces.html"
+          method="get"
+          class="ca-search-panel"
+        >
+          <div class="row g-3 align-items-end">
+
+            <div class="col-md-6 col-lg-3">
+              <label for="commune" class="ca-search-label">
+                Commune
+              </label>
+
+              <select
+                id="commune"
+                name="commune"
+                class="form-select ca-search-input"
+              >
+                <option value="">Toutes les communes</option>
+                <option value="Mamoudzou">Mamoudzou</option>
+                <option value="Koungou">Koungou</option>
+                <option value="Tsingoni">Tsingoni</option>
+                <option value="Dembeni">Dembéni</option>
+                <option value="Chirongui">Chirongui</option>
+                <option value="Bandrele">Bandrélé</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <label for="type" class="ca-search-label">
+                Type de logement
+              </label>
+
+              <select
+                id="type"
+                name="type"
+                class="form-select ca-search-input"
+              >
+                <option value="">Tous les types</option>
+                <option value="APPARTEMENT">Appartement</option>
+                <option value="MAISON">Maison</option>
+                <option value="STUDIO">Studio</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <label for="budget" class="ca-search-label">
+                Budget maximum
+              </label>
+
+              <input
+                type="number"
+                id="budget"
+                name="budget"
+                class="form-control ca-search-input"
+                placeholder="Ex. : 700 €"
+                min="0"
+                step="0.01"
+                aria-label="Budget mensuel maximum, charges comprises, en euros"
+              >
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <button
+                type="submit"
+                class="ca-button ca-button-primary ca-search-button"
+              >
+                <i class="bi bi-search" aria-hidden="true"></i>
+                Rechercher
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="ca-about">
+      <div class="container ca-container">
+        <div class="row g-4 align-items-center">
+
+          <div class="col-lg-6">
+            <img
+              src="../assets/images/agence-accompagnement.png"
+              alt="Une conseillère de l’agence accompagne une cliente"
+              class="ca-about-photo"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="col-lg-6">
+            <div class="ca-about-content">
+
+              <p class="ca-eyebrow">
+                Votre agence de proximité
+              </p>
+
+              <h2 class="ca-section-title">
+                Un nouveau départ,<br>
+                une adresse qui vous correspond.
+              </h2>
+
+              <p class="ca-about-description">
+                Clé d’Adresse vous accompagne dans votre recherche
+                de logement. Des annonces claires, des informations
+                utiles et une équipe à votre écoute pour organiser
+                vos visites.
+              </p>
+
+              <div class="ca-about-benefits">
+
+                <div>
+                  <i class="bi bi-house-door" aria-hidden="true"></i>
+                  <span>
+                    Des logements<br>
+                    présentés en détail
+                  </span>
+                </div>
+
+                <div>
+                  <i class="bi bi-calendar3" aria-hidden="true"></i>
+                  <span>
+                    Des visites organisées<br>
+                    avec l’agence
+                  </span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNONCES -->
+    <section class="ca-listings" aria-labelledby="titre-annonces">
+      <div class="container ca-container">
+
+        <div class="ca-section-heading">
+          <div>
+            <p class="ca-eyebrow">À découvrir</p>
+
+            <h2 id="titre-annonces" class="ca-section-title">
+              Des logements où se projeter
+            </h2>
+          </div>
+
+          <a href="annonces.html" class="ca-text-link">
+            Toutes les annonces
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- APPARTEMENT -->
+          <div class="col-md-6">
+            <article class="ca-property-card">
+
+              <div class="ca-property-photo-wrap">
+                <a href="detail-logement.html?id=1">
+                  <img
+                    src="../assets/images/appartement-balcon.png"
+                    alt="Salon lumineux avec un balcon ouvert sur la verdure"
+                    class="ca-property-photo"
+                    loading="lazy"
+                  >
+                </a>
+
+                <!-- Connexion nécessaire pour enregistrer un favori -->
+                <a
+                  href="connexion.html"
+                  class="ca-favorite"
+                  aria-label="Se connecter pour ajouter cet appartement aux favoris"
+                  title="Ajouter aux favoris"
+                >
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <div class="ca-property-content">
+                <span class="ca-property-type">Appartement</span>
+
+                <h3>
+                  <a href="detail-logement.html?id=1">
+                    Appartement lumineux avec balcon
+                  </a>
+                </h3>
+
+                <p class="ca-property-location">
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  Mamoudzou
+                </p>
+
+                <div class="ca-property-features">
+                  <span>
+                    <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                    65 m²
+                  </span>
+
+                  <span>
+                    <i class="bi bi-door-open" aria-hidden="true"></i>
+                    3 pièces
+                  </span>
+                </div>
+
+                <div class="ca-property-bottom">
+                  <div class="ca-property-price">
+                    <strong>690 € <span>/ mois</span></strong>
+                    <small>Charges comprises</small>
+                  </div>
+
+                  <a
+                    href="detail-logement.html?id=1"
+                    class="ca-button ca-button-primary ca-button-small"
+                  >
+                    Découvrir
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+
+              </div>
+            </article>
+          </div>
+
+          <!-- MAISON -->
+          <div class="col-md-6">
+            <article class="ca-property-card">
+
+              <div class="ca-property-photo-wrap">
+                <a href="detail-logement.html?id=2">
+                  <img
+                    src="../assets/images/maison-terrasse.png"
+                    alt="Maison avec une terrasse couverte et un jardin"
+                    class="ca-property-photo"
+                    loading="lazy"
+                  >
+                </a>
+
+                <a
+                  href="connexion.html"
+                  class="ca-favorite"
+                  aria-label="Se connecter pour ajouter cette maison aux favoris"
+                  title="Ajouter aux favoris"
+                >
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <div class="ca-property-content">
+                <span class="ca-property-type">Maison</span>
+
+                <h3>
+                  <a href="detail-logement.html?id=2">
+                    Maison au calme avec terrasse
+                  </a>
+                </h3>
+
+                <p class="ca-property-location">
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  Tsingoni
+                </p>
+
+                <div class="ca-property-features">
+                  <span>
+                    <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                    90 m²
+                  </span>
+
+                  <span>
+                    <i class="bi bi-door-open" aria-hidden="true"></i>
+                    4 pièces
+                  </span>
+                </div>
+
+                <div class="ca-property-bottom">
+                  <div class="ca-property-price">
+                    <strong>950 € <span>/ mois</span></strong>
+                    <small>Charges comprises</small>
+                  </div>
+
+                  <a
+                    href="detail-logement.html?id=2"
+                    class="ca-button ca-button-primary ca-button-small"
+                  >
+                    Découvrir
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAPES -->
+    <section class="ca-steps" aria-labelledby="titre-etapes">
+      <div class="container ca-container">
+
+        <h2 id="titre-etapes" class="ca-section-title text-center">
+          Du premier regard à la première visite
+        </h2>
+
+        <div class="row g-4 ca-steps-row">
+
+          <div class="col-md-4">
+            <article class="ca-step">
+              <span class="ca-step-number">01</span>
+              <h3>Recherchez</h3>
+              <p>
+                Affinez votre recherche par commune,
+                type de logement et budget.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="ca-step">
+              <span class="ca-step-number">02</span>
+              <h3>Demandez une visite</h3>
+              <p>
+                Proposez une date souhaitée depuis
+                votre compte membre.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-md-4">
+            <article class="ca-step">
+              <span class="ca-step-number">03</span>
+              <h3>Venez découvrir</h3>
+              <p>
+                Retrouvez la date et l’heure confirmées
+                par l’agence dans Mes visites.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INVITATION -->
+    <section class="ca-cta">
+      <div class="container ca-container ca-cta-content">
+        <div>
+          <h2>Votre futur chez-vous vous attend.</h2>
+          <p>
+            Explorez les annonces et préparez votre prochaine visite.
+          </p>
+        </div>
+
+        <a href="annonces.html" class="ca-button ca-button-light">
+          Voir les logements
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ca-footer">
+    <div class="container ca-container">
+
+      <div class="row g-4">
+
+        <div class="col-lg-4">
+          <a class="ca-brand" href="accueil.html">
+            <span class="ca-brand-icon" aria-hidden="true">
+              <i class="bi bi-house-door"></i>
+              <i class="bi bi-key"></i>
+            </span>
+
+            <span>Clé d’Adresse</span>
+          </a>
+
+          <p class="ca-footer-tagline">
+            Des clés pour vos nouveaux départs.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Explorer</h2>
+
+          <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="accueil.html#apropos">À propos</a></li>
+            <li><a href="annonces.html">Les annonces</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h2>Mon espace</h2>
+
+          <ul>
+            <li><a href="../membre/favoris.html">Mes favoris</a></li>
+            <li><a href="../membre/visites.html">Mes visites</a></li>
+            <li><a href="../membre/profil.html">Mon profil</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h2>L’agence</h2>
+
+          <ul>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Adresse de l’agence
+            </li>
+
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              Téléphone de l’agence
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="ca-footer-bottom">
+        © Clé d’Adresse — Tous droits réservés.
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
