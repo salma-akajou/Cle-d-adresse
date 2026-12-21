@@ -6138,3 +6138,425 @@ select.ca-admin-visits-control {
     font-size: 12px;
   }
 }
+
+/* =========================================
+   ADMINISTRATION — DÉTAIL D'UNE DEMANDE
+   ========================================= */
+
+.ca-request-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 19px;
+  color: var(--admin-copper-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ca-request-back:hover {
+  color: var(--admin-petrol);
+}
+
+.ca-request-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-bottom: 8px;
+}
+
+.ca-request-title-row h1 {
+  margin-bottom: 0;
+}
+
+.ca-request-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #f7e2c7;
+  color: #77501d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Cartes */
+
+.ca-request-card {
+  padding: 19px;
+  border: 1px solid var(--admin-border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.ca-request-card > h2 {
+  margin: 0 0 18px;
+  color: var(--admin-petrol);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+/* Logement */
+
+.ca-request-property-photo {
+  display: block;
+  width: 100%;
+  height: 235px;
+  margin-bottom: 17px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.ca-request-property-type {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 11px;
+  border-radius: 15px;
+  background: #f7e9da;
+  color: var(--admin-copper-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ca-request-property-type + h2 {
+  margin-bottom: 12px;
+  font-size: 21px;
+}
+
+.ca-request-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-request-location i {
+  color: var(--admin-copper-dark);
+  font-size: 17px;
+}
+
+.ca-request-address {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ca-request-property-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-top: 19px;
+}
+
+.ca-request-features {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ca-request-features > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--admin-text);
+  font-size: 12px;
+}
+
+.ca-request-features i {
+  color: var(--admin-copper-dark);
+  font-size: 17px;
+}
+
+.ca-request-price {
+  padding-left: 16px;
+  border-left: 1px solid var(--admin-border);
+}
+
+.ca-request-price strong {
+  display: block;
+  color: var(--admin-copper-dark);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ca-request-price strong span {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ca-request-price small {
+  display: block;
+  margin-top: 4px;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+/* Membre */
+
+.ca-request-member {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-request-member li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--admin-text);
+  font-size: 12px;
+}
+
+.ca-request-member i {
+  flex-shrink: 0;
+  color: var(--admin-petrol);
+  font-size: 19px;
+}
+
+.ca-request-member strong {
+  color: var(--admin-petrol);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ca-request-member a {
+  color: var(--admin-text);
+  line-height: 1.6;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.ca-request-member a:hover {
+  color: var(--admin-copper-dark);
+}
+
+/* Demande initiale */
+
+.ca-request-information {
+  margin: 0 0 17px;
+}
+
+.ca-request-information > div {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.ca-request-information > div:first-child {
+  padding-top: 0;
+}
+
+.ca-request-information dt {
+  color: var(--admin-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-request-information dd {
+  margin: 0;
+  color: var(--admin-text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ca-request-member-message h3 {
+  margin: 0 0 9px;
+  color: var(--admin-copper-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ca-request-member-message p {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 6px;
+  background: #faf7f3;
+  color: var(--admin-text);
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Formulaires de réponse */
+
+.ca-request-action-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: var(--admin-petrol);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.ca-request-action-title i {
+  font-size: 19px;
+}
+
+.ca-request-help {
+  margin: 0 0 17px;
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ca-request-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--admin-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-request-label > span {
+  color: var(--admin-copper-dark);
+}
+
+.ca-request-control {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #cec5ba;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.ca-request-control:focus {
+  border-color: var(--admin-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+textarea.ca-request-control {
+  min-height: 90px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.ca-request-submit {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Séparation entre les deux choix */
+
+.ca-request-separator {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 23px 0;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+.ca-request-separator::before,
+.ca-request-separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddc9b5;
+}
+
+/* Refus */
+
+.ca-request-refusal-title {
+  margin-bottom: 14px;
+  color: var(--admin-copper-dark);
+}
+
+.ca-request-refuse-button {
+  border-color: var(--admin-copper-dark);
+  background: #fff;
+  color: var(--admin-copper-dark);
+}
+
+.ca-request-refuse-button:hover {
+  background: #f7ece3;
+  color: var(--admin-copper-dark);
+}
+
+/* Messages de démonstration */
+
+.ca-request-demo-message {
+  margin: 13px 0 0;
+  padding: 11px 13px;
+  border-radius: 6px;
+  background: #edf3f3;
+  color: var(--admin-petrol);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.ca-request-demo-message[hidden] {
+  display: none;
+}
+
+/* Adaptation */
+
+@media (max-width: 1199.98px) {
+  .ca-request-card {
+    padding: 17px;
+  }
+
+  .ca-request-property-photo {
+    height: 215px;
+  }
+
+  .ca-request-price {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ca-request-information > div {
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ca-request-title-row {
+    gap: 11px;
+  }
+
+  .ca-request-card > h2 {
+    font-size: 20px;
+  }
+
+  .ca-request-property-photo {
+    height: 220px;
+  }
+
+  .ca-request-information > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 11px 0;
+  }
+
+  .ca-request-information dd {
+    color: var(--admin-muted);
+  }
+
+  .ca-request-action-title {
+    font-size: 15px;
+  }
+}
