@@ -1268,3 +1268,779 @@ select.ca-search-input {
     padding: 18px;
   }
 }
+
+/* ==================================================
+   DÉTAIL D’UN LOGEMENT
+   ================================================== */
+
+.ca-detail-page {
+  padding: 30px 0 42px;
+}
+
+/* Fil d’Ariane */
+
+.ca-detail-breadcrumb {
+  margin: 0 0 30px;
+  font-size: 12px;
+}
+
+.ca-detail-breadcrumb a {
+  color: var(--ca-muted);
+  text-decoration: none;
+}
+
+.ca-detail-breadcrumb a:hover {
+  color: var(--ca-copper-dark);
+}
+
+.ca-detail-breadcrumb .active {
+  color: var(--ca-petrol);
+}
+
+/* Espace membre dans la navigation */
+
+.ca-detail-account-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0 7px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ca-petrol);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-detail-account-toggle > i {
+  font-size: 29px;
+  line-height: 1;
+}
+
+.ca-detail-account .dropdown-menu {
+  min-width: 180px;
+  padding: 8px;
+  border: 1px solid var(--ca-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgb(23 63 73 / 8%);
+}
+
+.ca-detail-account .dropdown-item {
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: var(--ca-petrol);
+  font-size: 12px;
+}
+
+.ca-detail-account .dropdown-item:hover,
+.ca-detail-account .dropdown-item:focus {
+  color: var(--ca-copper-dark);
+  background: var(--ca-ivory);
+}
+
+/* Titre et favoris */
+
+.ca-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.ca-detail-heading h1 {
+  max-width: 800px;
+  margin: 0 0 14px;
+  color: var(--ca-petrol);
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1.2px;
+}
+
+.ca-detail-heading-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.ca-detail-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ca-muted);
+  font-size: 13px;
+}
+
+.ca-detail-location i {
+  color: var(--ca-copper);
+}
+
+.ca-detail-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #eaf1e7;
+  color: #4b6947;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ca-detail-available > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #729367;
+}
+
+.ca-detail-favorite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid var(--ca-copper);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ca-copper-dark);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ca-detail-favorite i {
+  font-size: 17px;
+}
+
+.ca-detail-favorite:hover,
+.ca-detail-favorite.is-active {
+  background: #f3e8de;
+}
+
+/* Galerie */
+
+.ca-detail-gallery {
+  position: relative;
+  margin-bottom: 37px;
+}
+
+.ca-detail-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ca-detail-photo {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ca-sand);
+}
+
+/* Garantit que les photos hors de la page restent masquées. */
+.ca-detail-photo[hidden] {
+  display: none;
+}
+
+.ca-detail-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 20vw, 250px);
+  object-fit: cover;
+}
+
+.ca-detail-photo figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 90%);
+  color: var(--ca-petrol);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ca-detail-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--ca-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ca-petrol);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 10%);
+  transform: translateY(-50%);
+}
+
+.ca-detail-gallery-arrow:hover:not(:disabled) {
+  border-color: var(--ca-copper);
+  color: var(--ca-copper-dark);
+}
+
+.ca-detail-gallery-arrow:disabled {
+  color: #a4aaa9;
+  background: #f7f5f1;
+  cursor: default;
+}
+
+.ca-detail-gallery-arrow[hidden] {
+  display: none;
+}
+
+.ca-detail-gallery-prev {
+  left: -18px;
+}
+
+.ca-detail-gallery-next {
+  right: -18px;
+}
+
+.ca-detail-gallery-counter {
+  position: absolute;
+  right: 13px;
+  bottom: 12px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: rgb(23 63 73 / 90%);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Informations du logement */
+
+.ca-detail-columns {
+  align-items: flex-start;
+}
+
+.ca-detail-section-title {
+  margin: 0 0 21px;
+  color: var(--ca-petrol);
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+}
+
+.ca-detail-features {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  padding: 18px 0;
+  border-top: 1px solid var(--ca-border);
+  border-bottom: 1px solid var(--ca-border);
+}
+
+.ca-detail-features > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 0 16px;
+}
+
+.ca-detail-features > div:first-child {
+  padding-left: 0;
+}
+
+.ca-detail-features > div + div {
+  border-left: 1px solid var(--ca-border);
+}
+
+.ca-detail-features i {
+  color: var(--ca-copper);
+  font-size: 24px;
+}
+
+.ca-detail-features small {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ca-muted);
+  font-size: 10px;
+}
+
+.ca-detail-features strong {
+  display: block;
+  color: var(--ca-petrol);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ca-detail-description {
+  margin-top: 26px;
+}
+
+.ca-detail-description h3,
+.ca-detail-address h3 {
+  margin: 0 0 11px;
+  color: var(--ca-petrol);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.ca-detail-description p {
+  margin: 0 0 13px;
+  color: var(--ca-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.ca-detail-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-top: 23px;
+  padding: 19px;
+  border: 1px solid #eadfce;
+  border-radius: 10px;
+  background: #f2ece2;
+}
+
+.ca-detail-address > i {
+  margin-top: 1px;
+  color: var(--ca-copper-dark);
+  font-size: 23px;
+}
+
+.ca-detail-address h3 {
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.ca-detail-address p {
+  margin: 0;
+  color: var(--ca-text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Budget sous l’adresse */
+
+.ca-detail-budget {
+  margin-top: 23px;
+  padding: 24px;
+  border: 1px solid var(--ca-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ca-detail-budget-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.ca-detail-budget-heading .ca-eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.ca-detail-budget h2 {
+  margin: 0;
+  color: var(--ca-petrol);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.ca-detail-budget-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #f7eee6;
+  color: var(--ca-copper-dark);
+  font-size: 20px;
+}
+
+.ca-detail-price {
+  margin: 21px 0 2px;
+  color: var(--ca-petrol);
+  font-size: 39px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.ca-detail-price > span {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ca-detail-charges {
+  margin: 0 0 21px;
+  color: var(--ca-muted);
+  font-size: 12px;
+}
+
+.ca-detail-price-list {
+  margin: 0;
+}
+
+.ca-detail-price-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.ca-detail-price-list dt,
+.ca-detail-price-list dd {
+  margin: 0;
+  font-size: 12px;
+}
+
+.ca-detail-price-list dt {
+  color: var(--ca-muted);
+  font-weight: 500;
+}
+
+.ca-detail-price-list dd {
+  color: var(--ca-petrol);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ca-detail-price-list .ca-detail-price-total {
+  margin: 17px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ca-border);
+}
+
+.ca-detail-price-total dt,
+.ca-detail-price-total dd {
+  color: var(--ca-petrol);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Demande de visite */
+
+.ca-detail-visit-card {
+  padding: 27px;
+  border: 1px solid var(--ca-border);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(23 63 73 / 4%);
+}
+
+.ca-detail-visit-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 17px;
+  border-radius: 10px;
+  background: #f4e9df;
+  color: var(--ca-copper-dark);
+  font-size: 21px;
+}
+
+.ca-detail-visit-card h2 {
+  margin: 0 0 12px;
+  color: var(--ca-petrol);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.ca-detail-visit-intro {
+  margin-bottom: 25px;
+  color: var(--ca-muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.ca-detail-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--ca-petrol);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-detail-label > span {
+  color: var(--ca-copper-dark);
+}
+
+.ca-detail-label small {
+  margin-left: 4px;
+  color: var(--ca-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.ca-detail-control {
+  min-height: 45px;
+  padding: 11px 12px;
+  border: 1px solid #d8d7d0;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--ca-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+select.ca-detail-control {
+  padding-right: 36px;
+}
+
+textarea.ca-detail-control {
+  min-height: 118px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.ca-detail-control::placeholder {
+  color: #969996;
+}
+
+.ca-detail-control:focus {
+  border-color: var(--ca-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+.ca-detail-visit-card .ca-button {
+  min-height: 46px;
+}
+
+.ca-detail-visit-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px 0 0;
+  color: var(--ca-muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.ca-detail-visit-note i {
+  color: var(--ca-copper-dark);
+}
+
+.ca-detail-visit-follow {
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ca-border);
+  color: var(--ca-muted);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.ca-detail-visit-follow a {
+  color: var(--ca-copper-dark);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.ca-detail-demo-message {
+  margin: 16px 0 0;
+  padding: 12px;
+  border-radius: 7px;
+  background: #edf3f3;
+  color: var(--ca-petrol);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ca-detail-demo-message[hidden] {
+  display: none;
+}
+
+/* Retour au catalogue */
+
+.ca-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px;
+  color: var(--ca-copper-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ca-detail-back:hover {
+  color: var(--ca-petrol);
+}
+
+/* Adaptation tablette */
+
+@media (max-width: 991.98px) {
+  .ca-detail-account {
+    margin: 12px 0 7px;
+  }
+
+  .ca-detail-account-toggle {
+    padding-left: 0;
+  }
+
+  .ca-detail-heading {
+    align-items: flex-start;
+  }
+
+  .ca-detail-heading h1 {
+    font-size: 29px;
+  }
+
+  .ca-detail-favorite {
+    margin-top: 27px;
+  }
+
+  .ca-detail-visit-card {
+    padding: 25px;
+  }
+
+  .ca-detail-photo img {
+    height: 210px;
+  }
+}
+
+/* Adaptation téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-detail-page {
+    padding-top: 23px;
+  }
+
+  .ca-detail-breadcrumb {
+    margin-bottom: 24px;
+    font-size: 10px;
+  }
+
+  .ca-detail-heading {
+    flex-direction: column;
+    gap: 17px;
+    margin-bottom: 22px;
+  }
+
+  .ca-detail-heading h1 {
+    font-size: 28px;
+  }
+
+  .ca-detail-heading-meta {
+    gap: 13px;
+  }
+
+  .ca-detail-favorite {
+    margin-top: 0;
+  }
+
+  .ca-detail-photo-grid {
+    gap: 8px;
+  }
+
+  .ca-detail-photo {
+    border-radius: 8px;
+  }
+
+  .ca-detail-photo img {
+    height: 155px;
+  }
+
+  .ca-detail-photo figcaption {
+    left: 7px;
+    bottom: 7px;
+    padding: 4px 6px;
+    font-size: 9px;
+  }
+
+  .ca-detail-gallery-counter {
+    right: 7px;
+    bottom: 7px;
+    padding: 5px 7px;
+    font-size: 9px;
+  }
+
+  .ca-detail-gallery-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .ca-detail-gallery-prev {
+    left: -10px;
+  }
+
+  .ca-detail-gallery-next {
+    right: -10px;
+  }
+
+  .ca-detail-gallery {
+    margin-bottom: 28px;
+  }
+
+  .ca-detail-features {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+
+  .ca-detail-features > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .ca-detail-features i {
+    font-size: 21px;
+  }
+
+  .ca-detail-features strong {
+    font-size: 11px;
+  }
+
+  .ca-detail-features small {
+    font-size: 9px;
+  }
+
+  .ca-detail-budget,
+  .ca-detail-visit-card {
+    padding: 21px;
+  }
+
+  .ca-detail-budget h2 {
+    font-size: 18px;
+  }
+
+  .ca-detail-price {
+    font-size: 35px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .ca-detail-photo img {
+    height: 130px;
+  }
+
+  .ca-detail-heading h1 {
+    font-size: 25px;
+  }
+
+  .ca-detail-price-list dt,
+  .ca-detail-price-list dd {
+    font-size: 11px;
+  }
+}

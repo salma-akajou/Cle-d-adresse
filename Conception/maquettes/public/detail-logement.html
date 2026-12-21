@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Appartement lumineux avec balcon — Clé d’Adresse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-site">
+
+  <!-- NAVIGATION -->
+  <header class="ca-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container ca-container">
+
+        <a class="navbar-brand ca-brand" href="accueil.html">
+          <span class="ca-brand-icon" aria-hidden="true">
+            <i class="bi bi-house-door"></i>
+            <i class="bi bi-key"></i>
+          </span>
+          <span>Clé d’Adresse</span>
+        </a>
+
+        <button
+          class="navbar-toggler ca-menu-toggle"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navigationPrincipale"
+          aria-controls="navigationPrincipale"
+          aria-expanded="false"
+          aria-label="Afficher le menu"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div
+          class="collapse navbar-collapse"
+          id="navigationPrincipale"
+        >
+          <ul class="navbar-nav ca-nav-links mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="accueil.html">Accueil</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="accueil.html#a-propos">
+                À propos
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="annonces.html">
+                Les annonces
+              </a>
+            </li>
+          </ul>
+
+          <div class="dropdown ca-detail-account">
+            <button
+              class="ca-detail-account-toggle dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Ouvrir mon espace membre"
+            >
+              <i class="bi bi-person-circle" aria-hidden="true"></i>
+              <span>Mon espace</span>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a
+                  class="dropdown-item"
+                  href="../membre/favoris.html"
+                >
+                  Mes favoris
+                </a>
+              </li>
+
+              <li>
+                <a
+                  class="dropdown-item"
+                  href="../membre/visites.html"
+                >
+                  Mes visites
+                </a>
+              </li>
+
+              <li>
+                <a
+                  class="dropdown-item"
+                  href="../membre/profil.html"
+                >
+                  Mon profil
+                </a>
+              </li>
+
+              <li><hr class="dropdown-divider"></li>
+
+              <li>
+                <a class="dropdown-item" href="connexion.html">
+                  Déconnexion
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main class="ca-detail-page">
+    <div class="container ca-container">
+
+      <!-- FIL D’ARIANE -->
+      <nav aria-label="Fil d’Ariane">
+        <ol class="breadcrumb ca-detail-breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="accueil.html">Accueil</a>
+          </li>
+
+          <li class="breadcrumb-item">
+            <a href="annonces.html">Les annonces</a>
+          </li>
+
+          <li class="breadcrumb-item active" aria-current="page">
+            Détail du logement
+          </li>
+        </ol>
+      </nav>
+
+      <!-- TITRE -->
+      <section
+        class="ca-detail-heading"
+        aria-labelledby="titreLogement"
+      >
+        <div>
+          <p class="ca-eyebrow mb-2">Votre prochaine adresse</p>
+
+          <h1 id="titreLogement">
+            Appartement lumineux avec balcon
+          </h1>
+
+          <div class="ca-detail-heading-meta">
+            <span class="ca-detail-location">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Mamoudzou
+            </span>
+
+            <span class="ca-detail-available">
+              <span aria-hidden="true"></span>
+              Disponible
+            </span>
+          </div>
+        </div>
+
+        <button
+          class="ca-detail-favorite"
+          id="boutonFavori"
+          type="button"
+          aria-pressed="false"
+        >
+          <i class="bi bi-heart" aria-hidden="true"></i>
+          <span>Ajouter aux favoris</span>
+        </button>
+      </section>
+
+      <!-- GALERIE : QUATRE PHOTOS MAXIMUM À LA FOIS -->
+      <section
+        class="ca-detail-gallery"
+        aria-label="Photos du logement"
+      >
+        <div class="ca-detail-photo-grid" id="galerieLogement">
+
+          <!-- La première photo est la photo principale du logement. -->
+          <figure class="ca-detail-photo">
+            <img
+              src="../assets/images/logement-1-salon.png"
+              alt="Salon lumineux ouvert sur le balcon"
+              fetchpriority="high"
+            >
+            <figcaption>Le salon</figcaption>
+          </figure>
+
+          <figure class="ca-detail-photo">
+            <img
+              src="../assets/images/logement-1-chambre.png"
+              alt="Chambre lumineuse avec un lit double"
+            >
+            <figcaption>La chambre</figcaption>
+          </figure>
+
+          <figure class="ca-detail-photo">
+            <img
+              src="../assets/images/logement-1-cuisine.png"
+              alt="Cuisine du logement"
+            >
+            <figcaption>La cuisine</figcaption>
+          </figure>
+
+          <figure class="ca-detail-photo">
+            <img
+              src="../assets/images/logement-1-salle-bain.png"
+              alt="Salle de bain avec douche et meuble vasque"
+            >
+            <figcaption>La salle de bain</figcaption>
+          </figure>
+
+          <figure class="ca-detail-photo" hidden>
+            <img
+              src="../assets/images/logement-1-balcon.png"
+              alt="Balcon aménagé avec deux fauteuils"
+              loading="lazy"
+            >
+            <figcaption>Le balcon</figcaption>
+          </figure>
+
+          <figure class="ca-detail-photo" hidden>
+            <img
+              src="../assets/images/logement-1-exterieur.png"
+              alt="Vue extérieure de la résidence"
+              loading="lazy"
+            >
+            <figcaption>La résidence</figcaption>
+          </figure>
+
+        </div>
+
+        <button
+          class="ca-detail-gallery-arrow ca-detail-gallery-prev"
+          id="photosPrecedentes"
+          type="button"
+          aria-label="Afficher les photos précédentes"
+          aria-controls="galerieLogement"
+          disabled
+        >
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <button
+          class="ca-detail-gallery-arrow ca-detail-gallery-next"
+          id="photosSuivantes"
+          type="button"
+          aria-label="Afficher les photos suivantes"
+          aria-controls="galerieLogement"
+        >
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+
+        <div
+          class="ca-detail-gallery-counter"
+          id="compteurPhotos"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          1–4 / 6 photos
+        </div>
+      </section>
+
+      <!-- INFORMATIONS ET FORMULAIRE -->
+      <div class="row g-4 g-xl-5 ca-detail-columns">
+
+        <!-- COLONNE GAUCHE -->
+        <div class="col-lg-7">
+
+          <section aria-labelledby="titrePresentation">
+            <span class="ca-property-type mb-3">
+              Appartement
+            </span>
+
+            <h2 id="titrePresentation" class="ca-detail-section-title">
+              Un intérieur où il fait bon vivre
+            </h2>
+
+            <div class="ca-detail-features">
+              <div>
+                <i class="bi bi-house-door" aria-hidden="true"></i>
+
+                <span>
+                  <small>Type de logement</small>
+                  <strong>Appartement</strong>
+                </span>
+              </div>
+
+              <div>
+                <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+
+                <span>
+                  <small>Surface</small>
+                  <strong>65 m²</strong>
+                </span>
+              </div>
+
+              <div>
+                <i class="bi bi-door-open" aria-hidden="true"></i>
+
+                <span>
+                  <small>Pièces</small>
+                  <strong>3 pièces</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="ca-detail-description">
+              <h3>Description du logement</h3>
+
+              <p>
+                Découvrez cet appartement lumineux de 65 m²,
+                situé à Mamoudzou. Sa pièce de vie agréable
+                s’ouvre sur un balcon, idéal pour profiter
+                d’un moment de détente.
+              </p>
+
+              <p>
+                Le logement comprend un séjour, deux chambres,
+                une cuisine et une salle de bain. Ses espaces
+                bien répartis offrent un cadre confortable
+                pour le quotidien.
+              </p>
+            </div>
+
+            <div class="ca-detail-address">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+
+              <div>
+                <h3>Adresse du logement</h3>
+                <p>12, rue des Jardins — Mamoudzou</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- BUDGET SOUS L’ADRESSE -->
+          <section
+            class="ca-detail-budget"
+            aria-labelledby="titreBudget"
+          >
+            <div class="ca-detail-budget-heading">
+              <div>
+                <p class="ca-eyebrow mb-2">Votre budget location</p>
+                <h2 id="titreBudget">Le loyer en toute clarté</h2>
+              </div>
+
+              <span class="ca-detail-budget-icon" aria-hidden="true">
+                <i class="bi bi-wallet2"></i>
+              </span>
+            </div>
+
+            <p class="ca-detail-price">
+              690 € <span>/ mois</span>
+            </p>
+
+            <p class="ca-detail-charges">Charges comprises</p>
+
+            <dl class="ca-detail-price-list">
+              <div>
+                <dt>Loyer hors charges</dt>
+                <dd>640 €</dd>
+              </div>
+
+              <div>
+                <dt>Charges mensuelles</dt>
+                <dd>50 €</dd>
+              </div>
+
+              <div class="ca-detail-price-total">
+                <dt>Montant mensuel total</dt>
+                <dd>690 €</dd>
+              </div>
+            </dl>
+          </section>
+
+        </div>
+
+        <!-- COLONNE DROITE -->
+        <div class="col-lg-5">
+
+          <section
+            class="ca-detail-visit-card"
+            aria-labelledby="titreVisite"
+          >
+            <span class="ca-detail-visit-icon" aria-hidden="true">
+              <i class="bi bi-calendar2-week"></i>
+            </span>
+
+            <h2 id="titreVisite">Demander une visite</h2>
+
+            <p class="ca-detail-visit-intro">
+              Ce logement vous plaît ? Indiquez vos préférences.
+              Notre équipe vous contactera pour confirmer
+              la date et l’heure de votre visite.
+            </p>
+
+            <form id="formulaireVisite">
+
+              <div class="mb-4">
+                <label class="ca-detail-label" for="dateSouhaitee">
+                  Date souhaitée <span>*</span>
+                </label>
+
+                <input
+                  class="form-control ca-detail-control"
+                  type="date"
+                  id="dateSouhaitee"
+                  name="date_souhaitee"
+                  required
+                >
+              </div>
+
+              <div class="mb-4">
+                <label class="ca-detail-label" for="preference">
+                  Préférence de visite <span>*</span>
+                </label>
+
+                <select
+                  class="form-select ca-detail-control"
+                  id="preference"
+                  name="preference"
+                  required
+                >
+                  <option value="">Choisir une demi-journée</option>
+                  <option value="MATIN">Matin</option>
+                  <option value="APRES_MIDI">Après-midi</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <label class="ca-detail-label" for="message">
+                  Votre message
+                  <small>(facultatif)</small>
+                </label>
+
+                <textarea
+                  class="form-control ca-detail-control"
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Précisez vos disponibilités ou posez une question..."
+                ></textarea>
+              </div>
+
+              <button
+                class="ca-button ca-button-primary w-100 justify-content-center"
+                type="submit"
+              >
+                Envoyer ma demande
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+
+              <p
+                class="ca-detail-demo-message"
+                id="messageDemonstration"
+                role="status"
+                hidden
+              ></p>
+
+            </form>
+
+            <p class="ca-detail-visit-note">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              La visite sera confirmée par notre équipe.
+            </p>
+
+            <div class="ca-detail-visit-follow">
+              Retrouvez vos demandes dans
+              <a href="../membre/visites.html">Mes visites</a>.
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <a class="ca-detail-back" href="annonces.html">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Retour aux annonces
+      </a>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ca-footer">
+    <div class="container ca-container">
+
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <a class="ca-brand" href="accueil.html">
+            <span class="ca-brand-icon" aria-hidden="true">
+              <i class="bi bi-house-door"></i>
+              <i class="bi bi-key"></i>
+            </span>
+
+            <span>Clé d’Adresse</span>
+          </a>
+
+          <p class="ca-footer-tagline">
+            Le bon logement, à la bonne adresse.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h2>Explorer</h2>
+
+          <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li>
+              <a href="accueil.html#a-propos">À propos</a>
+            </li>
+            <li><a href="annonces.html">Les annonces</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h2>Mon espace</h2>
+
+          <ul>
+            <li>
+              <a href="../membre/favoris.html">Mes favoris</a>
+            </li>
+            <li>
+              <a href="../membre/visites.html">Mes visites</a>
+            </li>
+            <li>
+              <a href="../membre/profil.html">Mon profil</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h2>Votre projet de location</h2>
+
+          <ul>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Des logements à découvrir à Mayotte
+            </li>
+            <li>
+              <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+              Des visites sur rendez-vous
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="ca-footer-bottom">
+        © Clé d’Adresse — Le bon logement, à la bonne adresse.
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // GALERIE : affichage par groupes de quatre photos.
+    const photos = document.querySelectorAll(".ca-detail-photo");
+    const boutonPrecedent = document.getElementById("photosPrecedentes");
+    const boutonSuivant = document.getElementById("photosSuivantes");
+    const compteur = document.getElementById("compteurPhotos");
+
+    const photosParPage = 4;
+    let premierePhoto = 0;
+
+    function afficherPhotos() {
+      photos.forEach(function (photo, index) {
+        photo.hidden =
+          index < premierePhoto ||
+          index >= premierePhoto + photosParPage;
+      });
+
+      const dernierePhoto = Math.min(
+        premierePhoto + photosParPage,
+        photos.length
+      );
+
+      compteur.textContent =
+        (premierePhoto + 1) + "–" +
+        dernierePhoto + " / " +
+        photos.length + " photos";
+
+      boutonPrecedent.disabled = premierePhoto === 0;
+      boutonSuivant.disabled = dernierePhoto >= photos.length;
+
+      // Les flèches sont inutiles avec quatre photos ou moins.
+      boutonPrecedent.hidden = photos.length <= photosParPage;
+      boutonSuivant.hidden = photos.length <= photosParPage;
+    }
+
+    boutonPrecedent.addEventListener("click", function () {
+      premierePhoto = Math.max(0, premierePhoto - photosParPage);
+      afficherPhotos();
+    });
+
+    boutonSuivant.addEventListener("click", function () {
+      if (premierePhoto + photosParPage < photos.length) {
+        premierePhoto += photosParPage;
+        afficherPhotos();
+      }
+    });
+
+    afficherPhotos();
+
+    // FAVORIS : changement visuel pour la maquette.
+    const boutonFavori = document.getElementById("boutonFavori");
+
+    boutonFavori.addEventListener("click", function () {
+      const estFavori = boutonFavori.getAttribute("aria-pressed") === "true";
+      const nouvelEtat = !estFavori;
+
+      boutonFavori.setAttribute("aria-pressed", nouvelEtat);
+      boutonFavori.classList.toggle("is-active", nouvelEtat);
+
+      boutonFavori.querySelector("i").className =
+        nouvelEtat ? "bi bi-heart-fill" : "bi bi-heart";
+
+      boutonFavori.querySelector("span").textContent =
+        nouvelEtat ? "Retirer des favoris" : "Ajouter aux favoris";
+    });
+
+    // DATE MINIMALE : aujourd’hui, selon la date locale.
+    const dateSouhaitee = document.getElementById("dateSouhaitee");
+    const maintenant = new Date();
+
+    const annee = maintenant.getFullYear();
+    const mois = String(maintenant.getMonth() + 1).padStart(2, "0");
+    const jour = String(maintenant.getDate()).padStart(2, "0");
+
+    dateSouhaitee.min = annee + "-" + mois + "-" + jour;
+
+    // FORMULAIRE : démonstration uniquement.
+    const formulaireVisite = document.getElementById("formulaireVisite");
+    const messageDemonstration =
+      document.getElementById("messageDemonstration");
+
+    formulaireVisite.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      messageDemonstration.hidden = false;
+      messageDemonstration.textContent =
+        "Démonstration : le formulaire est valide. " +
+        "La demande n’est pas encore enregistrée.";
+    });
+  </script>
+
+</body>
+</html>
