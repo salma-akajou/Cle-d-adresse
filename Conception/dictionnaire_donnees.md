@@ -27,7 +27,7 @@ Annonce d'un logement proposé à la location par l'agence.
 | titre | Chaîne de caractères | 150 | Obligatoire | Titre de l'annonce |
 | description | Texte | — | Obligatoire | Description détaillée du logement |
 | type | Énumération | APPARTEMENT, MAISON, STUDIO | Obligatoire | Type de logement |
-| commune | Chaîne de caractères | 100 | Obligatoire | Commune où se situe le logement |
+| commune | Énumération | liste des 17 communes de Mayotte | Obligatoire | Commune où se situe le logement |
 | adresse | Chaîne de caractères | 255 | Obligatoire | Adresse complète du logement |
 | surface | Décimal | 6,2 | Obligatoire, strictement positive | Surface en mètres carrés |
 | nb_pieces | Entier | — | Obligatoire, strictement positif | Nombre de pièces |
@@ -93,5 +93,6 @@ Ces règles ne peuvent pas toutes être exprimées directement dans le schéma r
 - Le passage au statut EFFECTUEE est réservé à l'administrateur, après l'heure prévue de la visite ; une demande EFFECTUEE n'est plus modifiable.
 - Un membre peut supprimer ses demandes EN_ATTENTE ou ses visites CONFIRMEE à venir ; l'administrateur peut supprimer toute demande ou visite qui ne pourra pas avoir lieu.
 - Un logement associé à au moins une demande de visite ne peut pas être supprimé ; seul un changement de statut (LOUE, RETIRE) est possible.
+- La commune d'un logement est choisie parmi les 17 communes de Mayotte (Acoua, Bandraboua, Bandrélé, Boueni, Chiconi, Chirongui, Dembéni, Dzaoudzi, Kani-Kéli, Koungou, Mamoudzou, M'Tsamboro, M'Tsangamouji, Ouangani, Pamandzi, Sada, Tsingoni).
 - La suppression d'un logement supprimable entraîne la suppression de ses photos et de ses favoris.
 - Le passage d'un logement à LOUE ou RETIRE conserve les demandes de visite déjà enregistrées.
