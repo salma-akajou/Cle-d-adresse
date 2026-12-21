@@ -6795,3 +6795,93 @@ textarea.ca-request-control {
     font-size: 13px;
   }
 }
+
+/* =========================================
+   DÉTAIL D’UNE DEMANDE — STATUT REFUSÉ
+   ========================================= */
+
+.ca-request-status.ca-request-status-refused {
+  background: #efd2cb;
+  color: #8b3726;
+}
+
+/* Message de refus */
+
+.ca-request-refused-notice {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+  padding: 15px 17px;
+  border-radius: 8px;
+  background: #f7e3df;
+  color: #923b28;
+}
+
+.ca-request-refused-notice > i {
+  flex-shrink: 0;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.ca-request-refused-notice p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+/* Motif complet */
+
+.ca-request-refusal-reason h3 {
+  margin: 0 0 12px;
+  color: var(--admin-petrol);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ca-request-refusal-reason p {
+  margin: 0;
+  padding: 15px;
+  border-radius: 7px;
+  background: #f8f4ed;
+  color: var(--admin-text);
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Note */
+
+.ca-request-response-note {
+  margin: 17px 0 0;
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-request-refused-notice {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .ca-request-refused-notice > i {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .ca-request-refused-notice p {
+    font-size: 12px;
+  }
+
+  .ca-request-refusal-reason p {
+    padding: 13px;
+    font-size: 12px;
+  }
+}
