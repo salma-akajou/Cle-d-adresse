@@ -2406,3 +2406,132 @@ textarea.ca-detail-control {
     font-size: 10px;
   }
 }
+
+/* =========================================
+   INSCRIPTION — CLÉ D’ADRESSE
+   Complément des styles d’authentification
+   ========================================= */
+
+.ca-register-container {
+  width: min(1120px, calc(100% - 48px));
+}
+
+.ca-register-card {
+  grid-template-columns: 44% 56%;
+}
+
+.ca-register-content {
+  padding: 29px 36px;
+}
+
+.ca-register-content .ca-auth-eyebrow {
+  margin-bottom: 10px;
+}
+
+.ca-register-content h1 {
+  margin-bottom: 10px;
+  font-size: clamp(29px, 3vw, 37px);
+}
+
+.ca-register-content .ca-auth-intro {
+  margin-bottom: 21px;
+  font-size: 12px;
+}
+
+.ca-register-content .ca-auth-field {
+  margin-bottom: 15px;
+}
+
+.ca-register-content .ca-auth-field > label {
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.ca-register-content .ca-auth-input {
+  min-height: 42px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  font-size: 12px;
+}
+
+.ca-register-hint {
+  margin: 6px 0 0;
+  color: #737878;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ca-register-content .ca-auth-submit {
+  min-height: 44px;
+  margin-top: 5px;
+}
+
+.ca-register-login {
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.ca-register-login a {
+  display: inline;
+  margin-left: 4px;
+  font-size: 12px;
+}
+
+.ca-register-card .ca-auth-caption h2 {
+  max-width: 350px;
+  font-size: clamp(24px, 2.5vw, 31px);
+}
+
+.ca-register-card .ca-auth-caption p {
+  max-width: 330px;
+}
+
+/* Tablette */
+
+@media (max-width: 991.98px) {
+  .ca-register-container {
+    width: min(900px, calc(100% - 40px));
+  }
+
+  .ca-register-card {
+    grid-template-columns: 42% 58%;
+  }
+
+  .ca-register-content {
+    padding: 27px 24px;
+  }
+
+  .ca-register-card .ca-auth-caption {
+    right: 22px;
+    bottom: 25px;
+    left: 22px;
+  }
+
+  .ca-register-card .ca-auth-caption h2 {
+    font-size: 25px;
+  }
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-register-container {
+    width: min(500px, calc(100% - 32px));
+  }
+
+  .ca-register-card {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-register-content {
+    padding: 27px 23px;
+  }
+
+  .ca-register-content h1 {
+    font-size: 30px;
+  }
+
+  .ca-register-content .ca-auth-intro {
+    line-height: 1.75;
+  }
+}
