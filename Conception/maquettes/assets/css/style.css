@@ -5868,3 +5868,273 @@ input[type="file"].ca-housing-control::file-selector-button:hover {
     font-size: 11px;
   }
 }
+
+/* =========================================
+   ADMINISTRATION — GESTION DES VISITES
+   ========================================= */
+
+/* Recherche et filtres */
+
+.ca-admin-visits-filters {
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid var(--admin-border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.ca-admin-visits-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-admin-visits-control {
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #cec5ba;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+select.ca-admin-visits-control {
+  padding-right: 34px;
+}
+
+.ca-admin-visits-control::placeholder {
+  color: #838888;
+}
+
+.ca-admin-visits-control:focus {
+  border-color: var(--admin-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+.ca-admin-visits-search {
+  position: relative;
+}
+
+.ca-admin-visits-search > i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  color: var(--admin-muted);
+  font-size: 17px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ca-admin-visits-search .ca-admin-visits-control {
+  padding-left: 40px;
+}
+
+/* Compteur */
+
+.ca-admin-visits-count {
+  margin: 0 0 18px;
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Tableau */
+
+.ca-admin-visits-table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.ca-admin-visits-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--admin-text);
+  --bs-table-border-color: #e8dccc;
+
+  min-width: 1000px;
+  font-size: 12px;
+}
+
+.ca-admin-visits-table thead th {
+  padding: 15px 17px;
+  background: #f6f1eb;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ca-admin-visits-table tbody td {
+  padding: 17px;
+  line-height: 1.6;
+}
+
+.ca-admin-visits-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ca-admin-visits-table tr[hidden] {
+  display: none;
+}
+
+.ca-admin-visit-row:hover {
+  background: #fdfbf8;
+}
+
+.ca-admin-visits-table td > small,
+.ca-admin-visits-table time > small {
+  display: block;
+  margin-top: 3px;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+/* Membre et téléphone */
+
+.ca-admin-visit-member {
+  display: block;
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ca-admin-visit-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: var(--admin-muted);
+  font-size: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ca-admin-visit-phone i {
+  color: var(--admin-petrol);
+  font-size: 12px;
+}
+
+.ca-admin-visit-phone:hover {
+  color: var(--admin-copper-dark);
+}
+
+/* Logement */
+
+.ca-admin-visit-property {
+  display: block;
+  min-width: 175px;
+  max-width: 245px;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Statuts */
+
+.ca-admin-visit-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 103px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ca-av-pending {
+  background: #faead5;
+  color: #86501e;
+}
+
+.ca-av-confirmed {
+  background: #dceeee;
+  color: #245761;
+}
+
+.ca-av-refused {
+  background: #f1d9d2;
+  color: #8a402d;
+}
+
+.ca-av-completed {
+  background: #dfefd7;
+  color: #3d6333;
+}
+
+/* Action : œil centré */
+
+.ca-admin-visit-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 32px;
+  border: 1px solid var(--admin-copper-dark);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--admin-copper-dark);
+  font-size: 19px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ca-admin-visit-eye:hover {
+  background: #f7ebe1;
+  color: var(--admin-petrol);
+}
+
+/* Aucun résultat */
+
+.ca-admin-visits-table td.ca-admin-visits-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.ca-admin-visits-empty > i {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--admin-copper-dark);
+  font-size: 28px;
+}
+
+.ca-admin-visits-empty p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Adaptation */
+
+@media (max-width: 1199.98px) {
+  .ca-admin-visits-table thead th,
+  .ca-admin-visits-table tbody td {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ca-admin-visits-filters {
+    padding: 15px;
+  }
+
+  .ca-admin-visits-control {
+    font-size: 12px;
+  }
+
+  .ca-admin-visits-count {
+    font-size: 12px;
+  }
+}
