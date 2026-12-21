@@ -5237,3 +5237,300 @@ textarea.ca-detail-control {
     font-size: 20px;
   }
 }
+
+/* =========================================
+   ADMINISTRATION — GESTION DES LOGEMENTS
+   ========================================= */
+
+/* Recherche et filtres */
+
+.ca-housing-filters {
+  margin-bottom: 18px;
+  padding: 17px;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ca-housing-filter-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--admin-petrol);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ca-housing-filter-control {
+  min-height: 41px;
+  padding: 10px 12px;
+  border: 1px solid #cbc7c1;
+  border-radius: 7px;
+  background-color: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+select.ca-housing-filter-control {
+  padding-right: 32px;
+}
+
+.ca-housing-filter-control:focus {
+  border-color: var(--admin-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+.ca-housing-filter-control::placeholder {
+  color: #838888;
+}
+
+.ca-housing-search {
+  position: relative;
+}
+
+.ca-housing-search > i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: var(--admin-muted);
+  font-size: 15px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ca-housing-search .ca-housing-filter-control {
+  padding-left: 36px;
+}
+
+/* Compteur */
+
+.ca-housing-count {
+  margin: 0 0 16px;
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Tableau */
+
+.ca-housing-table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ca-housing-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--admin-text);
+  --bs-table-border-color: #e8dccc;
+
+  min-width: 950px;
+  font-size: 12px;
+}
+
+.ca-housing-table thead th {
+  padding: 13px 15px;
+  background: #f6f1eb;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ca-housing-table thead th small {
+  display: block;
+  margin-top: 2px;
+  color: var(--admin-muted);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.ca-housing-table tbody td {
+  padding: 10px 15px;
+}
+
+.ca-housing-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ca-housing-table tr[hidden] {
+  display: none;
+}
+
+.ca-housing-row:hover {
+  background: #fdfbf8;
+}
+
+/* Photo et titre */
+
+.ca-housing-property {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 300px;
+}
+
+.ca-housing-property > img {
+  display: block;
+  flex-shrink: 0;
+  width: 115px;
+  height: 74px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.ca-housing-property > div {
+  max-width: 210px;
+}
+
+.ca-housing-property h2 {
+  margin: 0 0 6px;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+}
+
+.ca-housing-property p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Loyer */
+
+.ca-housing-table td.ca-housing-price {
+  color: var(--admin-petrol);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Statuts */
+
+.ca-housing-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 86px;
+  padding: 5px 10px;
+  border-radius: 18px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ca-housing-available {
+  background: #e0efda;
+  color: #365e2e;
+}
+
+.ca-housing-rented {
+  background: #dce7eb;
+  color: #294d5a;
+}
+
+.ca-housing-withdrawn {
+  background: #ecebea;
+  color: #5c6366;
+}
+
+/* Actions */
+
+.ca-housing-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 123px;
+}
+
+.ca-housing-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 33px;
+  height: 31px;
+  padding: 0;
+  border: 1px solid var(--admin-copper-dark);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--admin-copper-dark);
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ca-housing-action:hover:not(:disabled) {
+  background: #f7ebe1;
+  color: var(--admin-petrol);
+}
+
+.ca-housing-action:disabled {
+  border-color: #d4d5d4;
+  background: #f2f3f2;
+  color: #b2b5b3;
+  cursor: not-allowed;
+}
+
+/* Aucun résultat */
+
+.ca-housing-table td.ca-housing-empty {
+  padding: 38px 20px;
+  text-align: center;
+}
+
+.ca-housing-empty > i {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--admin-copper-dark);
+  font-size: 26px;
+}
+
+.ca-housing-empty p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Adaptation */
+
+@media (max-width: 1199.98px) {
+  .ca-housing-property {
+    gap: 12px;
+  }
+
+  .ca-housing-property > img {
+    width: 100px;
+    height: 70px;
+  }
+
+  .ca-housing-table thead th,
+  .ca-housing-table tbody td {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ca-housing-filters {
+    padding: 15px;
+  }
+
+  .ca-housing-filter-control {
+    min-height: 43px;
+    font-size: 12px;
+  }
+
+  .ca-housing-count {
+    font-size: 12px;
+  }
+}

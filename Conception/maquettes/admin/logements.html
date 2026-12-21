@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des logements — Clé d’Adresse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="ca-admin-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="ca-admin-sidebar-heading">
+      <a class="ca-admin-brand" href="tableau-de-bord.html">
+        <span class="ca-admin-brand-icon" aria-hidden="true">
+          <i class="bi bi-house-door"></i>
+          <i class="bi bi-key"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Clé d’Adresse</strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+    </div>
+
+    <nav class="ca-admin-nav" aria-label="Navigation administration">
+
+      <a class="ca-admin-nav-link" href="tableau-de-bord.html">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a
+        class="ca-admin-nav-link active"
+        href="logements.html"
+        aria-current="page"
+      >
+        <i class="bi bi-buildings" aria-hidden="true"></i>
+        <span>Logements</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="visites.html">
+        <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+        <span>Visites</span>
+        <span class="ca-admin-nav-badge">5</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="membres.html">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Membres</span>
+      </a>
+
+    </nav>
+
+    <div class="ca-admin-sidebar-bottom">
+      <a class="ca-admin-nav-link" href="../public/accueil.html">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Voir le site</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- PARTIE PRINCIPALE -->
+  <div class="ca-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="ca-admin-topbar">
+      <div class="ca-admin-topbar-left">
+        <button
+          class="ca-admin-menu-button d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="ca-admin-user">
+        <span class="ca-admin-avatar" aria-hidden="true">NA</span>
+
+        <div>
+          <strong>Nadia Ahmed</strong>
+          <span>Administratrice</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="ca-admin-content">
+
+      <!-- TITRE -->
+      <div class="ca-admin-page-heading">
+        <div>
+          <h1>Gestion des logements</h1>
+
+          <p>
+            Retrouvez vos biens et mettez à jour leurs informations.
+          </p>
+        </div>
+
+        <a
+          class="ca-admin-button ca-admin-button-primary"
+          href="ajouter-logement.html"
+        >
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter un logement
+        </a>
+      </div>
+
+      <!-- RECHERCHE ET FILTRES -->
+      <section
+        class="ca-housing-filters"
+        aria-label="Rechercher et filtrer les logements"
+      >
+        <div class="row g-3 align-items-end">
+
+          <div class="col-lg-4 col-sm-6">
+            <label class="ca-housing-filter-label" for="rechercheLogement">
+              Recherche
+            </label>
+
+            <div class="ca-housing-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+
+              <input
+                class="form-control ca-housing-filter-control"
+                type="search"
+                id="rechercheLogement"
+                placeholder="Rechercher un logement..."
+                aria-controls="tableauLogements"
+              >
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-sm-6">
+            <label class="ca-housing-filter-label" for="filtreCommune">
+              Commune
+            </label>
+
+            <select
+              class="form-select ca-housing-filter-control"
+              id="filtreCommune"
+              aria-controls="tableauLogements"
+            >
+              <option value="">Toutes les communes</option>
+              <option value="Mamoudzou">Mamoudzou</option>
+              <option value="Tsingoni">Tsingoni</option>
+              <option value="Koungou">Koungou</option>
+              <option value="Dembéni">Dembéni</option>
+              <option value="Chirongui">Chirongui</option>
+            </select>
+          </div>
+
+          <div class="col-lg-2 col-sm-6">
+            <label class="ca-housing-filter-label" for="filtreType">
+              Type
+            </label>
+
+            <select
+              class="form-select ca-housing-filter-control"
+              id="filtreType"
+              aria-controls="tableauLogements"
+            >
+              <option value="">Tous les types</option>
+              <option value="APPARTEMENT">Appartement</option>
+              <option value="MAISON">Maison</option>
+              <option value="STUDIO">Studio</option>
+            </select>
+          </div>
+
+          <div class="col-lg-3 col-sm-6">
+            <label class="ca-housing-filter-label" for="filtreStatut">
+              Statut
+            </label>
+
+            <select
+              class="form-select ca-housing-filter-control"
+              id="filtreStatut"
+              aria-controls="tableauLogements"
+            >
+              <option value="">Tous les statuts</option>
+              <option value="DISPONIBLE">Disponible</option>
+              <option value="LOUE">Loué</option>
+              <option value="RETIRE">Retiré</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <p
+        class="ca-housing-count"
+        id="compteurLogements"
+        role="status"
+        aria-atomic="true"
+      >
+        6 logements
+      </p>
+
+      <!-- TABLEAU -->
+      <div class="ca-housing-table-wrap">
+        <div class="table-responsive">
+          <table
+            class="table ca-housing-table align-middle mb-0"
+            id="tableauLogements"
+          >
+            <thead>
+              <tr>
+                <th scope="col">Logement</th>
+                <th scope="col">Commune</th>
+                <th scope="col">Type</th>
+
+                <th scope="col">
+                  Loyer / mois
+                  <small>charges comprises</small>
+                </th>
+
+                <th scope="col" class="text-center">Statut</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="listeLogements">
+
+              <!-- LOGEMENT 1 -->
+              <tr
+                class="ca-housing-row"
+                data-titre="Appartement lumineux avec balcon"
+                data-commune="Mamoudzou"
+                data-type="APPARTEMENT"
+                data-statut="DISPONIBLE"
+                data-supprimable="false"
+              >
+                <td>
+                  <div class="ca-housing-property">
+                    <img
+                      src="../assets/images/logement-1-salon.png"
+                      alt="Salon de l’appartement lumineux avec balcon"
+                    >
+
+                    <div>
+                      <h2>Appartement lumineux avec balcon</h2>
+                      <p>65 m² · 3 pièces</p>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Mamoudzou</td>
+                <td>Appartement</td>
+                <td class="ca-housing-price">690 €</td>
+
+                <td class="text-center">
+                  <span class="ca-housing-status ca-housing-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="ca-housing-actions">
+                    <a
+                      class="ca-housing-action"
+                      href="detail-logement.html?id=1"
+                      aria-label="Consulter Appartement lumineux avec balcon"
+                      title="Consulter"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                      class="ca-housing-action"
+                      href="modifier-logement.html?id=1"
+                      aria-label="Modifier Appartement lumineux avec balcon"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="ca-housing-action"
+                      type="button"
+                      disabled
+                      aria-label="Suppression indisponible : ce logement possède des demandes de visite"
+                      title="Ce logement possède des demandes de visite"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- LOGEMENT 2 -->
+              <tr
+                class="ca-housing-row"
+                data-titre="Maison au calme avec terrasse"
+                data-commune="Tsingoni"
+                data-type="MAISON"
+                data-statut="DISPONIBLE"
+                data-supprimable="false"
+              >
+                <td>
+                  <div class="ca-housing-property">
+                    <img
+                      src="../assets/images/maison-terrasse.png"
+                      alt="Maison avec terrasse"
+                      loading="lazy"
+                    >
+
+                    <div>
+                      <h2>Maison au calme avec terrasse</h2>
+                      <p>90 m² · 4 pièces</p>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Tsingoni</td>
+                <td>Maison</td>
+                <td class="ca-housing-price">950 €</td>
+
+                <td class="text-center">
+                  <span class="ca-housing-status ca-housing-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="ca-housing-actions">
+                    <a
+                      class="ca-housing-action"
+                      href="detail-logement.html?id=2"
+                      aria-label="Consulter Maison au calme avec terrasse"
+                      title="Consulter"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                      class="ca-housing-action"
+                      href="modifier-logement.html?id=2"
+                      aria-label="Modifier Maison au calme avec terrasse"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="ca-housing-action"
+                      type="button"
+                      disabled
+                      aria-label="Suppression indisponible : ce logement possède des demandes de visite"
+                      title="Ce logement possède des demandes de visite"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- LOGEMENT 3 -->
+              <tr
+                class="ca-housing-row"
+                data-titre="Studio cosy proche du centre"
+                data-commune="Mamoudzou"
+                data-type="STUDIO"
+                data-statut="DISPONIBLE"
+                data-supprimable="true"
+              >
+                <td>
+                  <div class="ca-housing-property">
+                    <img
+                      src="../assets/images/studio-centre.png"
+                      alt="Studio cosy proche du centre"
+                      loading="lazy"
+                    >
+
+                    <div>
+                      <h2>Studio cosy proche du centre</h2>
+                      <p>28 m² · 1 pièce</p>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Mamoudzou</td>
+                <td>Studio</td>
+                <td class="ca-housing-price">480 €</td>
+
+                <td class="text-center">
+                  <span class="ca-housing-status ca-housing-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="ca-housing-actions">
+                    <a
+                      class="ca-housing-action"
+                      href="detail-logement.html?id=3"
+                      aria-label="Consulter Studio cosy proche du centre"
+                      title="Consulter"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                      class="ca-housing-action"
+                      href="modifier-logement.html?id=3"
+                      aria-label="Modifier Studio cosy proche du centre"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="ca-housing-action ca-housing-delete"
+                      type="button"
+                      aria-label="Supprimer Studio cosy proche du centre"
+                      title="Supprimer"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- LOGEMENT 4 -->
+              <tr
+                class="ca-housing-row"
+                data-titre="Appartement avec vue dégagée"
+                data-commune="Koungou"
+                data-type="APPARTEMENT"
+                data-statut="LOUE"
+                data-supprimable="false"
+              >
+                <td>
+                  <div class="ca-housing-property">
+                    <img
+                      src="../assets/images/appartement-vue.png"
+                      alt="Appartement avec vue dégagée"
+                      loading="lazy"
+                    >
+
+                    <div>
+                      <h2>Appartement avec vue dégagée</h2>
+                      <p>54 m² · 2 pièces</p>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Koungou</td>
+                <td>Appartement</td>
+                <td class="ca-housing-price">620 €</td>
+
+                <td class="text-center">
+                  <span class="ca-housing-status ca-housing-rented">
+                    Loué
+                  </span>
+                </td>
+
+                <td>
+                  <div class="ca-housing-actions">
+                    <a
+                      class="ca-housing-action"
+                      href="detail-logement.html?id=4"
+                      aria-label="Consulter Appartement avec vue dégagée"
+                      title="Consulter"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                      class="ca-housing-action"
+                      href="modifier-logement.html?id=4"
+                      aria-label="Modifier Appartement avec vue dégagée"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="ca-housing-action"
+                      type="button"
+                      disabled
+                      aria-label="Suppression indisponible : ce logement possède des demandes de visite"
+                      title="Ce logement possède des demandes de visite"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- LOGEMENT 5 -->
+              <tr
+                class="ca-housing-row"
+                data-titre="Maison avec jardin"
+                data-commune="Dembéni"
+                data-type="MAISON"
+                data-statut="RETIRE"
+                data-supprimable="false"
+              >
+                <td>
+                  <div class="ca-housing-property">
+                    <img
+                      src="../assets/images/maison-jardin.png"
+                      alt="Maison avec jardin"
+                      loading="lazy"
+                    >
+
+                    <div>
+                      <h2>Maison avec jardin</h2>
+                      <p>100 m² · 4 pièces</p>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Dembéni</td>
+                <td>Maison</td>
+                <td class="ca-housing-price">1 050 €</td>
+
+                <td class="text-center">
+                  <span class="ca-housing-status ca-housing-withdrawn">
+                    Retiré
+                  </span>
+                </td>
+
+                <td>
+                  <div class="ca-housing-actions">
+                    <a
+                      class="ca-housing-action"
+                      href="detail-logement.html?id=5"
+                      aria-label="Consulter Maison avec jardin"
+                      title="Consulter"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                      class="ca-housing-action"
+                      href="modifier-logement.html?id=5"
+                      aria-label="Modifier Maison avec jardin"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="ca-housing-action"
+                      type="button"
+                      disabled
+                      aria-label="Suppression indisponible : ce logement possède des demandes de visite"
+                      title="Ce logement possède des demandes de visite"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- LOGEMENT 6 -->
+              <tr
+                class="ca-housing-row"
+                data-titre="Studio lumineux et fonctionnel"
+                data-commune="Chirongui"
+                data-type="STUDIO"
+                data-statut="DISPONIBLE"
+                data-supprimable="true"
+              >
+                <td>
+                  <div class="ca-housing-property">
+                    <img
+                      src="../assets/images/studio-lumineux.png"
+                      alt="Studio lumineux et fonctionnel"
+                      loading="lazy"
+                    >
+
+                    <div>
+                      <h2>Studio lumineux et fonctionnel</h2>
+                      <p>32 m² · 1 pièce</p>
+                    </div>
+                  </div>
+                </td>
+
+                <td>Chirongui</td>
+                <td>Studio</td>
+                <td class="ca-housing-price">450 €</td>
+
+                <td class="text-center">
+                  <span class="ca-housing-status ca-housing-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="ca-housing-actions">
+                    <a
+                      class="ca-housing-action"
+                      href="detail-logement.html?id=6"
+                      aria-label="Consulter Studio lumineux et fonctionnel"
+                      title="Consulter"
+                    >
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </a>
+
+                    <a
+                      class="ca-housing-action"
+                      href="modifier-logement.html?id=6"
+                      aria-label="Modifier Studio lumineux et fonctionnel"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      class="ca-housing-action ca-housing-delete"
+                      type="button"
+                      aria-label="Supprimer Studio lumineux et fonctionnel"
+                      title="Supprimer"
+                    >
+                      <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- AUCUN RÉSULTAT -->
+              <tr id="aucunLogement" hidden>
+                <td colspan="6" class="ca-housing-empty">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <p>Aucun logement ne correspond à votre recherche.</p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p
+        class="visually-hidden"
+        id="messageLogements"
+        role="status"
+      ></p>
+
+      <footer class="ca-admin-footer">
+        Clé d’Adresse · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const recherche = document.getElementById("rechercheLogement");
+    const filtreCommune = document.getElementById("filtreCommune");
+    const filtreType = document.getElementById("filtreType");
+    const filtreStatut = document.getElementById("filtreStatut");
+
+    const listeLogements = document.getElementById("listeLogements");
+    const compteur = document.getElementById("compteurLogements");
+    const aucunLogement = document.getElementById("aucunLogement");
+    const messageLogements = document.getElementById("messageLogements");
+
+    // Permet de rechercher sans tenir compte des accents.
+    function normaliser(texte) {
+      return texte
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function filtrerLogements() {
+      const texteRecherche = normaliser(recherche.value);
+
+      const lignes = listeLogements.querySelectorAll(
+        ".ca-housing-row"
+      );
+
+      let nombreVisible = 0;
+
+      lignes.forEach(function (ligne) {
+        const texteLogement = normaliser(
+          ligne.dataset.titre + " " + ligne.dataset.commune
+        );
+
+        const correspondRecherche =
+          texteLogement.includes(texteRecherche);
+
+        const correspondCommune =
+          filtreCommune.value === "" ||
+          ligne.dataset.commune === filtreCommune.value;
+
+        const correspondType =
+          filtreType.value === "" ||
+          ligne.dataset.type === filtreType.value;
+
+        const correspondStatut =
+          filtreStatut.value === "" ||
+          ligne.dataset.statut === filtreStatut.value;
+
+        const afficher =
+          correspondRecherche &&
+          correspondCommune &&
+          correspondType &&
+          correspondStatut;
+
+        ligne.hidden = !afficher;
+
+        if (afficher) {
+          nombreVisible++;
+        }
+      });
+
+      compteur.textContent =
+        nombreVisible +
+        (nombreVisible === 1 ? " logement" : " logements");
+
+      aucunLogement.hidden = nombreVisible > 0;
+    }
+
+    recherche.addEventListener("input", filtrerLogements);
+    filtreCommune.addEventListener("change", filtrerLogements);
+    filtreType.addEventListener("change", filtrerLogements);
+    filtreStatut.addEventListener("change", filtrerLogements);
+
+    // Maquette : suppression visuelle uniquement.
+    const boutonsSupprimer = document.querySelectorAll(
+      ".ca-housing-delete"
+    );
+
+    boutonsSupprimer.forEach(function (bouton) {
+      bouton.addEventListener("click", function () {
+        const ligne = bouton.closest(".ca-housing-row");
+
+        if (ligne.dataset.supprimable !== "true") {
+          return;
+        }
+
+        const confirmation = window.confirm(
+          "Voulez-vous supprimer ce logement ?"
+        );
+
+        if (!confirmation) {
+          return;
+        }
+
+        const titre = ligne.dataset.titre;
+
+        ligne.remove();
+        filtrerLogements();
+
+        messageLogements.textContent =
+          titre + " a été retiré de cette liste de démonstration.";
+
+        recherche.focus();
+      });
+    });
+
+    filtrerLogements();
+  </script>
+
+</body>
+</html>
