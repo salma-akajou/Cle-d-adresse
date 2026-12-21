@@ -4081,3 +4081,346 @@ textarea.ca-detail-control {
     font-size: 18px;
   }
 }
+
+/* =========================================
+   MON PROFIL — CLÉ D’ADRESSE
+   ========================================= */
+
+.ca-profile-page {
+  padding: 28px 0 36px;
+}
+
+/* Fil d’Ariane */
+
+.ca-profile-breadcrumb {
+  margin: 0 0 25px;
+  font-size: 12px;
+}
+
+.ca-profile-breadcrumb a {
+  color: var(--ca-petrol);
+  text-decoration: none;
+}
+
+.ca-profile-breadcrumb a:hover {
+  color: var(--ca-copper-dark);
+}
+
+.ca-profile-breadcrumb .active {
+  color: var(--ca-muted);
+}
+
+/* Titre */
+
+.ca-profile-heading {
+  margin-bottom: 25px;
+}
+
+.ca-profile-heading h1 {
+  margin: 0 0 10px;
+  color: var(--ca-petrol);
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.ca-profile-heading > p:last-child {
+  margin: 0;
+  color: var(--ca-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Carte principale */
+
+.ca-profile-card {
+  overflow: hidden;
+  border: 1px solid #dccab7;
+  border-top: 3px solid var(--ca-copper);
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Identité */
+
+.ca-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 22px 30px;
+  border-bottom: 1px solid var(--ca-border);
+}
+
+.ca-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 61px;
+  height: 61px;
+  border-radius: 50%;
+  background: #f2ece2;
+  color: var(--ca-petrol);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.ca-profile-identity h2 {
+  margin: 0 0 4px;
+  color: var(--ca-petrol);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+
+.ca-profile-identity p {
+  margin: 0;
+  color: var(--ca-muted);
+  font-size: 12px;
+}
+
+/* Sections */
+
+.ca-profile-section {
+  display: flex;
+  flex-direction: column;
+  padding: 25px 30px;
+}
+
+.ca-profile-password-section {
+  border-left: 1px solid var(--ca-border);
+}
+
+.ca-profile-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.ca-profile-section-heading > span {
+  color: var(--ca-copper-dark);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.ca-profile-section-heading h2 {
+  margin: 0;
+  color: var(--ca-petrol);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.6px;
+}
+
+/* Formulaires */
+
+.ca-profile-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.ca-profile-field {
+  margin-bottom: 18px;
+}
+
+.ca-profile-field > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ca-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ca-profile-input {
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #cfc6bc;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ca-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.ca-profile-input:focus {
+  border-color: var(--ca-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+/* Mot de passe */
+
+.ca-profile-password {
+  position: relative;
+}
+
+.ca-profile-password .ca-profile-input {
+  padding-right: 45px;
+}
+
+.ca-profile-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ca-muted);
+  font-size: 18px;
+  transform: translateY(-50%);
+}
+
+.ca-profile-eye:hover {
+  background: var(--ca-ivory);
+  color: var(--ca-petrol);
+}
+
+.ca-profile-hint {
+  margin: 5px 0 0;
+  color: var(--ca-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Boutons */
+
+.ca-profile-form-bottom {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.ca-profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ca-profile-button-primary {
+  border-color: var(--ca-petrol);
+  background: var(--ca-petrol);
+  color: #fff;
+}
+
+.ca-profile-button-primary:hover {
+  border-color: var(--ca-petrol-dark);
+  background: var(--ca-petrol-dark);
+}
+
+.ca-profile-button-outline {
+  border-color: var(--ca-copper-dark);
+  background: #fff;
+  color: var(--ca-copper-dark);
+}
+
+.ca-profile-button-outline:hover {
+  background: #f7ece3;
+}
+
+/* Messages */
+
+.ca-profile-message {
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #edf3f3;
+  color: var(--ca-petrol);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.ca-profile-message[hidden] {
+  display: none;
+}
+
+/* Tablette */
+
+@media (max-width: 1199.98px) {
+  .ca-profile-section {
+    padding: 24px;
+  }
+
+  .ca-profile-section-heading {
+    gap: 11px;
+  }
+
+  .ca-profile-section-heading h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ca-profile-password-section {
+    border-top: 1px solid var(--ca-border);
+    border-left: 0;
+  }
+
+  .ca-profile-form-bottom {
+    padding-top: 3px;
+  }
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-profile-page {
+    padding-top: 23px;
+  }
+
+  .ca-profile-heading h1 {
+    font-size: 33px;
+  }
+
+  .ca-profile-heading > p:last-child {
+    font-size: 12px;
+  }
+
+  .ca-profile-identity {
+    gap: 13px;
+    padding: 19px;
+  }
+
+  .ca-profile-avatar {
+    width: 53px;
+    height: 53px;
+    font-size: 20px;
+  }
+
+  .ca-profile-identity h2 {
+    font-size: 22px;
+  }
+
+  .ca-profile-section {
+    padding: 23px 19px;
+  }
+
+  .ca-profile-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .ca-profile-section-heading > span {
+    font-size: 17px;
+  }
+
+  .ca-profile-button {
+    width: 100%;
+  }
+}

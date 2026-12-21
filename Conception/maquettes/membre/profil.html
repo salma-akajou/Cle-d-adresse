@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mon profil — Clé d’Adresse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-site">
+
+  <!-- NAVBAR -->
+  <header class="ca-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container ca-container">
+
+        <a class="navbar-brand ca-brand" href="../public/accueil.html">
+          <span class="ca-brand-icon" aria-hidden="true">
+            <i class="bi bi-house-door"></i>
+            <i class="bi bi-key"></i>
+          </span>
+
+          <span>Clé d’Adresse</span>
+        </a>
+
+        <button
+          class="navbar-toggler ca-menu-toggle"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navigationPrincipale"
+          aria-controls="navigationPrincipale"
+          aria-expanded="false"
+          aria-label="Afficher le menu"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div
+          class="collapse navbar-collapse"
+          id="navigationPrincipale"
+        >
+          <ul class="navbar-nav ca-nav-links mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html">
+                Accueil
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html#a-propos">
+                À propos
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/annonces.html">
+                Les annonces
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="favoris.html">
+                Mes favoris
+              </a>
+            </li>
+          </ul>
+
+          <!-- MENU PROFIL -->
+          <div class="dropdown ca-member-menu">
+            <button
+              class="ca-member-menu-toggle dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Ouvrir le menu de mon profil"
+            >
+              <i class="bi bi-person-circle" aria-hidden="true"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a class="dropdown-item" href="visites.html">
+                  Mes visites
+                </a>
+              </li>
+
+              <li>
+                <a
+                  class="dropdown-item active"
+                  href="profil.html"
+                  aria-current="page"
+                >
+                  Mon profil
+                </a>
+              </li>
+
+              <li><hr class="dropdown-divider"></li>
+
+              <li>
+                <a class="dropdown-item" href="../public/connexion.html">
+                  Déconnexion
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENU -->
+  <main class="ca-profile-page">
+    <div class="container ca-container">
+
+      <!-- FIL D’ARIANE -->
+      <nav aria-label="Fil d’Ariane">
+        <ol class="breadcrumb ca-profile-breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="../public/accueil.html">Accueil</a>
+          </li>
+
+          <li class="breadcrumb-item active" aria-current="page">
+            Mon profil
+          </li>
+        </ol>
+      </nav>
+
+      <!-- TITRE -->
+      <div class="ca-profile-heading">
+        <p class="ca-eyebrow mb-2">Mon compte</p>
+
+        <h1>Mon profil</h1>
+
+        <p>
+          Mettez à jour vos coordonnées et votre mot de passe.
+        </p>
+      </div>
+
+      <!-- CARTE DU PROFIL -->
+      <div class="ca-profile-card">
+
+        <!-- IDENTITÉ -->
+        <div class="ca-profile-identity">
+          <span class="ca-profile-avatar" id="initialesProfil">
+            SA
+          </span>
+
+          <div>
+            <h2 id="nomProfil">Sarah Ahmed</h2>
+            <p>Membre</p>
+          </div>
+        </div>
+
+        <div class="row g-0">
+
+          <!-- COORDONNÉES -->
+          <section
+            class="col-lg-7 ca-profile-section"
+            aria-labelledby="titreCoordonnees"
+          >
+            <div class="ca-profile-section-heading">
+              <span aria-hidden="true">01</span>
+              <h2 id="titreCoordonnees">Mes coordonnées</h2>
+            </div>
+
+            <form id="formulaireCoordonnees" class="ca-profile-form">
+
+              <div class="row gx-3">
+                <div class="col-sm-6">
+                  <div class="ca-profile-field">
+                    <label for="nom">Nom</label>
+
+                    <input
+                      class="form-control ca-profile-input"
+                      type="text"
+                      id="nom"
+                      name="nom"
+                      value="Ahmed"
+                      autocomplete="family-name"
+                      maxlength="50"
+                      required
+                    >
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="ca-profile-field">
+                    <label for="prenom">Prénom</label>
+
+                    <input
+                      class="form-control ca-profile-input"
+                      type="text"
+                      id="prenom"
+                      name="prenom"
+                      value="Sarah"
+                      autocomplete="given-name"
+                      maxlength="50"
+                      required
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="ca-profile-field">
+                <label for="email">Adresse e-mail</label>
+
+                <input
+                  class="form-control ca-profile-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  value="sarah.ahmed@exemple.fr"
+                  autocomplete="email"
+                  maxlength="100"
+                  required
+                >
+              </div>
+
+              <div class="ca-profile-field">
+                <label for="telephone">Téléphone</label>
+
+                <input
+                  class="form-control ca-profile-input"
+                  type="tel"
+                  id="telephone"
+                  name="telephone"
+                  value="06 39 12 34 56"
+                  autocomplete="tel"
+                  maxlength="20"
+                  required
+                >
+              </div>
+
+              <div class="ca-profile-form-bottom">
+                <button
+                  class="ca-profile-button ca-profile-button-primary"
+                  type="submit"
+                >
+                  Enregistrer mes informations
+                </button>
+
+                <p
+                  class="ca-profile-message"
+                  id="messageCoordonnees"
+                  role="status"
+                  hidden
+                ></p>
+              </div>
+
+            </form>
+          </section>
+
+          <!-- MOT DE PASSE -->
+          <section
+            class="col-lg-5 ca-profile-section ca-profile-password-section"
+            aria-labelledby="titreMotDePasse"
+          >
+            <div class="ca-profile-section-heading">
+              <span aria-hidden="true">02</span>
+              <h2 id="titreMotDePasse">Mon mot de passe</h2>
+            </div>
+
+            <form id="formulaireMotDePasse" class="ca-profile-form">
+
+              <div class="ca-profile-field">
+                <label for="motDePasseActuel">
+                  Mot de passe actuel
+                </label>
+
+                <div class="ca-profile-password">
+                  <input
+                    class="form-control ca-profile-input"
+                    type="password"
+                    id="motDePasseActuel"
+                    name="mot_de_passe_actuel"
+                    autocomplete="current-password"
+                    required
+                  >
+
+                  <button
+                    class="ca-profile-eye"
+                    type="button"
+                    data-password-target="motDePasseActuel"
+                    aria-controls="motDePasseActuel"
+                    aria-label="Afficher le mot de passe actuel"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ca-profile-field">
+                <label for="nouveauMotDePasse">
+                  Nouveau mot de passe
+                </label>
+
+                <div class="ca-profile-password">
+                  <input
+                    class="form-control ca-profile-input"
+                    type="password"
+                    id="nouveauMotDePasse"
+                    name="nouveau_mot_de_passe"
+                    autocomplete="new-password"
+                    minlength="8"
+                    aria-describedby="aideNouveauMotDePasse"
+                    required
+                  >
+
+                  <button
+                    class="ca-profile-eye"
+                    type="button"
+                    data-password-target="nouveauMotDePasse"
+                    aria-controls="nouveauMotDePasse"
+                    aria-label="Afficher le nouveau mot de passe"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <p
+                  class="ca-profile-hint"
+                  id="aideNouveauMotDePasse"
+                >
+                  Au moins 8 caractères.
+                </p>
+              </div>
+
+              <div class="ca-profile-field">
+                <label for="confirmationMotDePasse">
+                  Confirmer le nouveau mot de passe
+                </label>
+
+                <div class="ca-profile-password">
+                  <input
+                    class="form-control ca-profile-input"
+                    type="password"
+                    id="confirmationMotDePasse"
+                    name="confirmation_mot_de_passe"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                  >
+
+                  <button
+                    class="ca-profile-eye"
+                    type="button"
+                    data-password-target="confirmationMotDePasse"
+                    aria-controls="confirmationMotDePasse"
+                    aria-label="Afficher la confirmation du mot de passe"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ca-profile-form-bottom">
+                <button
+                  class="ca-profile-button ca-profile-button-outline"
+                  type="submit"
+                >
+                  Modifier mon mot de passe
+                </button>
+
+                <p
+                  class="ca-profile-message"
+                  id="messageMotDePasse"
+                  role="status"
+                  hidden
+                ></p>
+              </div>
+
+            </form>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ca-footer">
+    <div class="container ca-container">
+
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <a class="ca-brand" href="../public/accueil.html">
+            <span class="ca-brand-icon" aria-hidden="true">
+              <i class="bi bi-house-door"></i>
+              <i class="bi bi-key"></i>
+            </span>
+
+            <span>Clé d’Adresse</span>
+          </a>
+
+          <p class="ca-footer-tagline">
+            Le bon logement, à la bonne adresse.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h2>Explorer</h2>
+
+          <ul>
+            <li><a href="../public/accueil.html">Accueil</a></li>
+            <li>
+              <a href="../public/accueil.html#a-propos">
+                À propos
+              </a>
+            </li>
+            <li>
+              <a href="../public/annonces.html">Les annonces</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h2>Mon espace</h2>
+
+          <ul>
+            <li><a href="favoris.html">Mes favoris</a></li>
+            <li><a href="visites.html">Mes visites</a></li>
+            <li><a href="profil.html">Mon profil</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h2>Votre projet de location</h2>
+
+          <ul>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Des logements à découvrir à Mayotte
+            </li>
+
+            <li>
+              <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+              Des visites sur rendez-vous
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="ca-footer-bottom">
+        © Clé d’Adresse — Le bon logement, à la bonne adresse.
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Afficher ou masquer les mots de passe.
+    const boutonsMotDePasse =
+      document.querySelectorAll("[data-password-target]");
+
+    boutonsMotDePasse.forEach(function (bouton) {
+      const libelleInitial = bouton.getAttribute("aria-label");
+
+      bouton.addEventListener("click", function () {
+        const champ = document.getElementById(
+          bouton.dataset.passwordTarget
+        );
+
+        const afficher = champ.type === "password";
+
+        champ.type = afficher ? "text" : "password";
+
+        bouton.setAttribute("aria-pressed", afficher);
+
+        bouton.setAttribute(
+          "aria-label",
+          afficher
+            ? libelleInitial.replace("Afficher", "Masquer")
+            : libelleInitial
+        );
+
+        bouton.querySelector("i").className =
+          afficher ? "bi bi-eye-slash" : "bi bi-eye";
+      });
+    });
+
+    // Vérifier la confirmation du nouveau mot de passe.
+    const nouveauMotDePasse =
+      document.getElementById("nouveauMotDePasse");
+
+    const confirmationMotDePasse =
+      document.getElementById("confirmationMotDePasse");
+
+    function verifierConfirmation() {
+      const different =
+        confirmationMotDePasse.value !== "" &&
+        confirmationMotDePasse.value !== nouveauMotDePasse.value;
+
+      confirmationMotDePasse.setCustomValidity(
+        different
+          ? "Les deux nouveaux mots de passe doivent être identiques."
+          : ""
+      );
+    }
+
+    nouveauMotDePasse.addEventListener("input", verifierConfirmation);
+    confirmationMotDePasse.addEventListener("input", verifierConfirmation);
+
+    // Coordonnées : démonstration visuelle uniquement.
+    const formulaireCoordonnees =
+      document.getElementById("formulaireCoordonnees");
+
+    formulaireCoordonnees.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nom = document.getElementById("nom").value.trim();
+      const prenom = document.getElementById("prenom").value.trim();
+
+      document.getElementById("nomProfil").textContent =
+        prenom + " " + nom;
+
+      document.getElementById("initialesProfil").textContent =
+        ((prenom[0] || "") + (nom[0] || "")).toUpperCase();
+
+      const message = document.getElementById("messageCoordonnees");
+
+      message.hidden = false;
+      message.textContent =
+        "Aperçu mis à jour. L’enregistrement sera ajouté avec PHP.";
+    });
+
+    // Mot de passe : démonstration uniquement.
+    const formulaireMotDePasse =
+      document.getElementById("formulaireMotDePasse");
+
+    formulaireMotDePasse.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const message = document.getElementById("messageMotDePasse");
+
+      message.hidden = false;
+      message.textContent =
+        "Maquette : le mot de passe actuel sera vérifié avec PHP. " +
+        "Aucun mot de passe n’a été modifié.";
+
+      formulaireMotDePasse.reset();
+      verifierConfirmation();
+    });
+  </script>
+
+</body>
+</html>
