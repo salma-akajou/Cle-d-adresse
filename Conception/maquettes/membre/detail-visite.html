@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ma visite — Clé d’Adresse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-site">
+
+  <!-- NAVBAR -->
+  <header class="ca-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container ca-container">
+
+        <a class="navbar-brand ca-brand" href="../public/accueil.html">
+          <span class="ca-brand-icon" aria-hidden="true">
+            <i class="bi bi-house-door"></i>
+            <i class="bi bi-key"></i>
+          </span>
+
+          <span>Clé d’Adresse</span>
+        </a>
+
+        <button
+          class="navbar-toggler ca-menu-toggle"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navigationPrincipale"
+          aria-controls="navigationPrincipale"
+          aria-expanded="false"
+          aria-label="Afficher le menu"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div
+          class="collapse navbar-collapse"
+          id="navigationPrincipale"
+        >
+          <ul class="navbar-nav ca-nav-links mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html">
+                Accueil
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html#a-propos">
+                À propos
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/annonces.html">
+                Les annonces
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="favoris.html">
+                Mes favoris
+              </a>
+            </li>
+          </ul>
+
+          <!-- MENU PROFIL -->
+          <div class="dropdown ca-member-menu">
+            <button
+              class="ca-member-menu-toggle dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Ouvrir le menu de mon profil"
+            >
+              <i class="bi bi-person-circle" aria-hidden="true"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a class="dropdown-item active" href="visites.html">
+                  Mes visites
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item" href="profil.html">
+                  Mon profil
+                </a>
+              </li>
+
+              <li><hr class="dropdown-divider"></li>
+
+              <li>
+                <a class="dropdown-item" href="../public/connexion.html">
+                  Déconnexion
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="ca-visit-detail-page">
+    <div class="container ca-container">
+
+      <!-- FIL D’ARIANE -->
+      <nav aria-label="Fil d’Ariane">
+        <ol class="breadcrumb ca-visit-detail-breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="../public/accueil.html">Accueil</a>
+          </li>
+
+          <li class="breadcrumb-item">
+            <a href="visites.html">Mes visites</a>
+          </li>
+
+          <li class="breadcrumb-item active" aria-current="page">
+            Détail de la visite
+          </li>
+        </ol>
+      </nav>
+
+      <a class="ca-visit-detail-back" href="visites.html">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Retour à mes visites
+      </a>
+
+      <!-- TITRE -->
+      <div class="ca-visit-detail-heading">
+        <h1>Ma visite</h1>
+
+        <p>
+          Retrouvez les informations de votre rendez-vous.
+        </p>
+      </div>
+
+      <div class="row g-4 align-items-start">
+
+        <!-- LOGEMENT -->
+        <div class="col-lg-5">
+          <article
+            class="ca-vd-property"
+            aria-labelledby="titreLogement"
+          >
+            <img
+              class="ca-vd-property-photo"
+              src="../assets/images/logement-1-salon.png"
+              alt="Salon lumineux ouvert sur le balcon du logement"
+            >
+
+            <div class="ca-vd-property-content">
+              <span class="ca-vd-property-type">
+                Appartement
+              </span>
+
+              <h2 id="titreLogement">
+                Appartement lumineux avec balcon
+              </h2>
+
+              <p class="ca-vd-location">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                Mamoudzou
+              </p>
+
+              <div class="ca-vd-features">
+                <span>
+                  <i
+                    class="bi bi-arrows-fullscreen"
+                    aria-hidden="true"
+                  ></i>
+                  65 m²
+                </span>
+
+                <span>
+                  <i class="bi bi-door-open" aria-hidden="true"></i>
+                  3 pièces
+                </span>
+              </div>
+
+              <div class="ca-vd-price">
+                <strong>690 € <span>/ mois</span></strong>
+                <small>charges comprises</small>
+              </div>
+
+              <a
+                class="ca-vd-property-link"
+                href="../public/detail-logement.html?id=1"
+              >
+                Voir le logement
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- RENDEZ-VOUS ET DEMANDE -->
+        <div class="col-lg-7">
+
+          <!-- RENDEZ-VOUS CONFIRMÉ -->
+          <section
+            class="ca-vd-panel"
+            aria-labelledby="titreRendezVous"
+          >
+            <div class="ca-vd-panel-header ca-vd-panel-header-confirmed">
+              <h2 id="titreRendezVous">Votre rendez-vous</h2>
+
+              <span class="ca-vd-status">
+                Confirmée
+              </span>
+            </div>
+
+            <div class="ca-vd-panel-body">
+
+              <div class="ca-vd-appointment">
+                <span class="ca-vd-calendar-icon" aria-hidden="true">
+                  <i class="bi bi-calendar2-week"></i>
+                </span>
+
+                <div>
+                  <p class="ca-vd-appointment-date">
+                    <time datetime="2027-01-14">
+                      Jeudi 14 janvier 2027
+                    </time>
+                  </p>
+
+                  <p class="ca-vd-appointment-time">
+                    À <time datetime="10:00">10 h</time>
+                  </p>
+                </div>
+              </div>
+
+              <div class="ca-vd-address">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+
+                <div>
+                  <h3>Adresse du logement</h3>
+                  <p>12, rue des Jardins — Mamoudzou</p>
+                </div>
+              </div>
+
+              <div class="ca-vd-confirmation">
+                <i class="bi bi-check-circle" aria-hidden="true"></i>
+
+                <p>
+                  Votre visite a été confirmée par notre équipe.
+                </p>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- DEMANDE INITIALE -->
+          <section
+            class="ca-vd-panel ca-vd-request"
+            aria-labelledby="titreDemande"
+          >
+            <div class="ca-vd-panel-header">
+              <h2 id="titreDemande">Votre demande</h2>
+            </div>
+
+            <div class="ca-vd-panel-body">
+              <dl class="ca-vd-request-information">
+
+                <div>
+                  <dt>Date de la demande</dt>
+                  <dd>
+                    <time datetime="2026-12-20">
+                      20 décembre 2026
+                    </time>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>Date souhaitée</dt>
+                  <dd>
+                    <time datetime="2027-01-14">
+                      14 janvier 2027
+                    </time>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>Préférence</dt>
+                  <dd>Matin</dd>
+                </div>
+
+              </dl>
+
+              <div class="ca-vd-message">
+                <h3>Votre message</h3>
+
+                <p>Bonjour, je souhaiterais visiter cet appartement en matinée. Merci.</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ca-footer">
+    <div class="container ca-container">
+
+      <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+          <a class="ca-brand" href="../public/accueil.html">
+            <span class="ca-brand-icon" aria-hidden="true">
+              <i class="bi bi-house-door"></i>
+              <i class="bi bi-key"></i>
+            </span>
+
+            <span>Clé d’Adresse</span>
+          </a>
+
+          <p class="ca-footer-tagline">
+            Le bon logement, à la bonne adresse.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h2>Explorer</h2>
+
+          <ul>
+            <li><a href="../public/accueil.html">Accueil</a></li>
+            <li>
+              <a href="../public/accueil.html#a-propos">
+                À propos
+              </a>
+            </li>
+            <li>
+              <a href="../public/annonces.html">Les annonces</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h2>Mon espace</h2>
+
+          <ul>
+            <li><a href="favoris.html">Mes favoris</a></li>
+            <li><a href="visites.html">Mes visites</a></li>
+            <li><a href="profil.html">Mon profil</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h2>Votre projet de location</h2>
+
+          <ul>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Des logements à découvrir à Mayotte
+            </li>
+
+            <li>
+              <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+              Des visites sur rendez-vous
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="ca-footer-bottom">
+        © Clé d’Adresse — Le bon logement, à la bonne adresse.
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

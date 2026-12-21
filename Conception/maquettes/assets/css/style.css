@@ -3545,3 +3545,539 @@ textarea.ca-detail-control {
     grid-column: auto;
   }
 }
+
+/* =========================================
+   DÉTAIL DE MA VISITE
+   ========================================= */
+
+.ca-visit-detail-page {
+  padding: 28px 0 36px;
+}
+
+/* Fil d’Ariane */
+
+.ca-visit-detail-breadcrumb {
+  margin: 0 0 23px;
+  font-size: 12px;
+}
+
+.ca-visit-detail-breadcrumb a {
+  color: var(--ca-petrol);
+  text-decoration: none;
+}
+
+.ca-visit-detail-breadcrumb a:hover {
+  color: var(--ca-copper-dark);
+}
+
+.ca-visit-detail-breadcrumb .active {
+  color: var(--ca-muted);
+}
+
+/* Retour et titre */
+
+.ca-visit-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ca-copper-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ca-visit-detail-back:hover {
+  color: var(--ca-petrol);
+}
+
+.ca-visit-detail-heading {
+  margin: 16px 0 31px;
+  text-align: center;
+}
+
+.ca-visit-detail-heading h1 {
+  margin: 0 0 10px;
+  color: var(--ca-petrol);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+.ca-visit-detail-heading p {
+  margin: 0;
+  color: var(--ca-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Carte du logement */
+
+.ca-vd-property {
+  overflow: hidden;
+  border: 1px solid #dccab7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ca-vd-property-photo {
+  display: block;
+  width: 100%;
+  height: 285px;
+  object-fit: cover;
+}
+
+.ca-vd-property-content {
+  padding: 22px;
+}
+
+.ca-vd-property-type {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #a45f38;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ca-vd-property-content h2 {
+  margin: 0 0 12px;
+  color: var(--ca-petrol);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+.ca-vd-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: var(--ca-text);
+  font-size: 13px;
+}
+
+.ca-vd-location i {
+  color: var(--ca-copper-dark);
+  font-size: 18px;
+}
+
+/* Surface et pièces */
+
+.ca-vd-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 19px;
+}
+
+.ca-vd-features > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ca-text);
+  font-size: 13px;
+}
+
+.ca-vd-features > span + span {
+  padding-left: 18px;
+  border-left: 1px solid #ddc9b5;
+}
+
+.ca-vd-features i {
+  color: var(--ca-copper-dark);
+  font-size: 19px;
+}
+
+/* Prix */
+
+.ca-vd-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.ca-vd-price strong {
+  color: var(--ca-petrol);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+.ca-vd-price strong span {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ca-vd-price small {
+  color: var(--ca-muted);
+  font-size: 11px;
+}
+
+.ca-vd-property-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ca-copper-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.ca-vd-property-link:hover {
+  color: var(--ca-petrol);
+}
+
+/* Panneaux de droite */
+
+.ca-vd-panel {
+  overflow: hidden;
+  border: 1px solid #dccab7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ca-vd-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 20px;
+  background: #faf7f2;
+}
+
+.ca-vd-panel-header-confirmed {
+  background: #e5efec;
+}
+
+.ca-vd-panel-header h2 {
+  margin: 0;
+  color: var(--ca-petrol);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.ca-vd-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #d2e9c7;
+  color: #365b2c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ca-vd-panel-body {
+  padding: 22px 20px;
+}
+
+/* Date et heure */
+
+.ca-vd-appointment {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 2px 0 22px;
+}
+
+.ca-vd-calendar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 70px;
+  min-height: 62px;
+  padding-right: 20px;
+  border-right: 1px solid #ddc9b5;
+  color: var(--ca-copper-dark);
+  font-size: 37px;
+}
+
+.ca-vd-appointment-date {
+  margin: 0 0 6px;
+  color: var(--ca-petrol);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.6px;
+}
+
+.ca-vd-appointment-time {
+  margin: 0;
+  color: var(--ca-text);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* Adresse */
+
+.ca-vd-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding-top: 18px;
+  border-top: 1px solid #e4d7c9;
+}
+
+.ca-vd-address > i {
+  color: var(--ca-copper-dark);
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.ca-vd-address h3 {
+  margin: 0 0 6px;
+  color: var(--ca-petrol);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ca-vd-address p {
+  margin: 0;
+  color: var(--ca-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Confirmation */
+
+.ca-vd-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: #eaf3e5;
+  color: #355d33;
+}
+
+.ca-vd-confirmation > i {
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.ca-vd-confirmation p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Demande initiale */
+
+.ca-vd-request {
+  margin-top: 22px;
+}
+
+.ca-vd-request-information {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 0.8fr;
+  gap: 17px;
+  margin: 0;
+}
+
+.ca-vd-request-information > div {
+  min-width: 0;
+}
+
+.ca-vd-request-information > div + div {
+  padding-left: 17px;
+  border-left: 1px solid #ddc9b5;
+}
+
+.ca-vd-request-information dt {
+  margin-bottom: 7px;
+  color: var(--ca-petrol);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.ca-vd-request-information dd {
+  margin: 0;
+  color: var(--ca-text);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.ca-vd-message {
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #e4d7c9;
+}
+
+.ca-vd-message h3 {
+  margin: 0 0 8px;
+  color: var(--ca-petrol);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ca-vd-message p {
+  margin: 0;
+  color: var(--ca-text);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* Tablette */
+
+@media (max-width: 1199.98px) {
+  .ca-vd-property-photo {
+    height: 260px;
+  }
+
+  .ca-vd-property-content h2 {
+    font-size: 21px;
+  }
+
+  .ca-vd-appointment-date {
+    font-size: 21px;
+  }
+
+  .ca-vd-panel-header h2 {
+    font-size: 19px;
+  }
+
+  .ca-vd-request-information {
+    gap: 12px;
+  }
+
+  .ca-vd-request-information > div + div {
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ca-visit-detail-heading {
+    margin-top: 22px;
+  }
+
+  .ca-vd-property-photo {
+    height: 320px;
+  }
+
+  .ca-vd-property-content h2 {
+    font-size: 25px;
+  }
+
+  .ca-vd-appointment-date {
+    font-size: 24px;
+  }
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-visit-detail-page {
+    padding-top: 23px;
+  }
+
+  .ca-visit-detail-breadcrumb {
+    font-size: 10px;
+  }
+
+  .ca-visit-detail-heading {
+    margin: 24px 0;
+  }
+
+  .ca-visit-detail-heading h1 {
+    font-size: 34px;
+  }
+
+  .ca-visit-detail-heading p {
+    font-size: 12px;
+  }
+
+  .ca-vd-property-photo {
+    height: 235px;
+  }
+
+  .ca-vd-property-content {
+    padding: 19px;
+  }
+
+  .ca-vd-property-content h2 {
+    font-size: 22px;
+  }
+
+  .ca-vd-panel-header {
+    padding: 15px 17px;
+  }
+
+  .ca-vd-panel-header h2 {
+    font-size: 18px;
+  }
+
+  .ca-vd-panel-body {
+    padding: 20px 17px;
+  }
+
+  .ca-vd-appointment {
+    gap: 15px;
+  }
+
+  .ca-vd-calendar-icon {
+    width: 54px;
+    min-height: 55px;
+    padding-right: 14px;
+    font-size: 29px;
+  }
+
+  .ca-vd-appointment-date {
+    font-size: 20px;
+  }
+
+  .ca-vd-appointment-time {
+    font-size: 18px;
+  }
+
+  .ca-vd-request-information {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ca-vd-request-information > div + div {
+    padding: 13px 0 0;
+    border-top: 1px solid #e4d7c9;
+    border-left: 0;
+  }
+
+  .ca-vd-request-information dt {
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+
+  .ca-vd-request-information dd {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .ca-vd-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ca-vd-appointment-date {
+    font-size: 18px;
+  }
+}
