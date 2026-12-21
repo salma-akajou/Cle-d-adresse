@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Liste des membres — Clé d’Adresse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="ca-admin-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="ca-admin-sidebar-heading">
+      <a class="ca-admin-brand" href="tableau-de-bord.html">
+        <span class="ca-admin-brand-icon" aria-hidden="true">
+          <i class="bi bi-house-door"></i>
+          <i class="bi bi-key"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Clé d’Adresse</strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+    </div>
+
+    <nav class="ca-admin-nav" aria-label="Navigation administration">
+
+      <a class="ca-admin-nav-link" href="tableau-de-bord.html">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="logements.html">
+        <i class="bi bi-buildings" aria-hidden="true"></i>
+        <span>Logements</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="visites.html">
+        <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+        <span>Visites</span>
+        <span class="ca-admin-nav-badge">2</span>
+      </a>
+
+      <a
+        class="ca-admin-nav-link active"
+        href="membres.html"
+        aria-current="page"
+      >
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Membres</span>
+      </a>
+
+    </nav>
+
+    <div class="ca-admin-sidebar-bottom">
+      <a class="ca-admin-nav-link" href="../public/accueil.html">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Voir le site</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- PARTIE PRINCIPALE -->
+  <div class="ca-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="ca-admin-topbar">
+      <div class="ca-admin-topbar-left">
+        <button
+          class="ca-admin-menu-button d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="ca-admin-user">
+        <span class="ca-admin-avatar" aria-hidden="true">NA</span>
+
+        <div>
+          <strong>Nadia Ahmed</strong>
+          <span>Administratrice</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="ca-admin-content">
+
+      <!-- TITRE -->
+      <div class="ca-admin-page-heading">
+        <div>
+          <h1 class="ca-members-title">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            Liste des membres
+          </h1>
+
+          <p>
+            Retrouvez les coordonnées des membres inscrits
+            sur la plateforme.
+          </p>
+        </div>
+      </div>
+
+      <!-- RECHERCHE -->
+      <div class="ca-members-search">
+        <label class="visually-hidden" for="rechercheMembre">
+          Rechercher par nom, prénom ou e-mail
+        </label>
+
+        <i class="bi bi-search" aria-hidden="true"></i>
+
+        <input
+          class="form-control"
+          type="search"
+          id="rechercheMembre"
+          placeholder="Rechercher par nom, prénom ou e-mail..."
+          aria-controls="tableauMembres"
+        >
+      </div>
+
+      <!-- COMPTEUR -->
+      <p
+        class="ca-members-count"
+        id="compteurMembres"
+        role="status"
+        aria-atomic="true"
+      >
+        6 membres
+      </p>
+
+      <!-- TABLEAU -->
+      <div class="ca-members-table-wrap">
+        <div class="table-responsive">
+          <table
+            class="table ca-members-table align-middle mb-0"
+            id="tableauMembres"
+          >
+            <thead>
+              <tr>
+                <th scope="col">Membre</th>
+                <th scope="col">Adresse e-mail</th>
+                <th scope="col">Téléphone</th>
+                <th scope="col">Date d’inscription</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <!-- MEMBRE 1 -->
+              <tr class="ca-member-row">
+                <td>
+                  <div class="ca-member-identity">
+                    <span class="ca-member-initials" aria-hidden="true">
+                      SA
+                    </span>
+
+                    <span class="ca-member-name">Sarah Ahmed</span>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    class="ca-member-email"
+                    href="mailto:sarah.ahmed@exemple.fr"
+                  >
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <span>sarah.ahmed@exemple.fr</span>
+                  </a>
+                </td>
+
+                <td>
+                  <a class="ca-member-phone" href="tel:+262639123456">
+                    06 39 12 34 56
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-12-20">20 décembre 2026</time>
+                </td>
+              </tr>
+
+              <!-- MEMBRE 2 -->
+              <tr class="ca-member-row">
+                <td>
+                  <div class="ca-member-identity">
+                    <span class="ca-member-initials" aria-hidden="true">
+                      AS
+                    </span>
+
+                    <span class="ca-member-name">Amina Said</span>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    class="ca-member-email"
+                    href="mailto:amina.said@exemple.fr"
+                  >
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <span>amina.said@exemple.fr</span>
+                  </a>
+                </td>
+
+                <td>
+                  <a class="ca-member-phone" href="tel:+262639234567">
+                    06 39 23 45 67
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-12-19">19 décembre 2026</time>
+                </td>
+              </tr>
+
+              <!-- MEMBRE 3 -->
+              <tr class="ca-member-row">
+                <td>
+                  <div class="ca-member-identity">
+                    <span class="ca-member-initials" aria-hidden="true">
+                      IM
+                    </span>
+
+                    <span class="ca-member-name">Inès Martin</span>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    class="ca-member-email"
+                    href="mailto:ines.martin@exemple.fr"
+                  >
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <span>ines.martin@exemple.fr</span>
+                  </a>
+                </td>
+
+                <td>
+                  <a class="ca-member-phone" href="tel:+262639345678">
+                    06 39 34 56 78
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-12-18">18 décembre 2026</time>
+                </td>
+              </tr>
+
+              <!-- MEMBRE 4 -->
+              <tr class="ca-member-row">
+                <td>
+                  <div class="ca-member-identity">
+                    <span class="ca-member-initials" aria-hidden="true">
+                      MA
+                    </span>
+
+                    <span class="ca-member-name">Maryam Abdallah</span>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    class="ca-member-email"
+                    href="mailto:maryam.abdallah@exemple.fr"
+                  >
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <span>maryam.abdallah@exemple.fr</span>
+                  </a>
+                </td>
+
+                <td>
+                  <a class="ca-member-phone" href="tel:+262639456789">
+                    06 39 45 67 89
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-12-17">17 décembre 2026</time>
+                </td>
+              </tr>
+
+              <!-- MEMBRE 5 -->
+              <tr class="ca-member-row">
+                <td>
+                  <div class="ca-member-identity">
+                    <span class="ca-member-initials" aria-hidden="true">
+                      YA
+                    </span>
+
+                    <span class="ca-member-name">Yasmine Ali</span>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    class="ca-member-email"
+                    href="mailto:yasmine.ali@exemple.fr"
+                  >
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <span>yasmine.ali@exemple.fr</span>
+                  </a>
+                </td>
+
+                <td>
+                  <a class="ca-member-phone" href="tel:+262639567890">
+                    06 39 56 78 90
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-12-15">15 décembre 2026</time>
+                </td>
+              </tr>
+
+              <!-- MEMBRE 6 -->
+              <tr class="ca-member-row">
+                <td>
+                  <div class="ca-member-identity">
+                    <span class="ca-member-initials" aria-hidden="true">
+                      NB
+                    </span>
+
+                    <span class="ca-member-name">Nora Benali</span>
+                  </div>
+                </td>
+
+                <td>
+                  <a
+                    class="ca-member-email"
+                    href="mailto:nora.benali@exemple.fr"
+                  >
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                    <span>nora.benali@exemple.fr</span>
+                  </a>
+                </td>
+
+                <td>
+                  <a class="ca-member-phone" href="tel:+262639678901">
+                    06 39 67 89 01
+                  </a>
+                </td>
+
+                <td>
+                  <time datetime="2026-12-12">12 décembre 2026</time>
+                </td>
+              </tr>
+
+              <!-- AUCUN RÉSULTAT -->
+              <tr id="aucunMembre" hidden>
+                <td colspan="4" class="ca-members-empty">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <p>Aucun membre ne correspond à votre recherche.</p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="ca-admin-footer">
+        Clé d’Adresse · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const recherche = document.getElementById("rechercheMembre");
+    const lignes = document.querySelectorAll(".ca-member-row");
+    const compteur = document.getElementById("compteurMembres");
+    const aucunMembre = document.getElementById("aucunMembre");
+
+    // Recherche sans distinction de majuscules ou d’accents.
+    function normaliser(texte) {
+      return texte
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function filtrerMembres() {
+      const texteRecherche = normaliser(recherche.value);
+      let nombreVisible = 0;
+
+      lignes.forEach(function (ligne) {
+        const nom = ligne.querySelector(".ca-member-name").textContent;
+        const email = ligne.querySelector(".ca-member-email span").textContent;
+
+        const correspond = normaliser(
+          nom + " " + email
+        ).includes(texteRecherche);
+
+        ligne.hidden = !correspond;
+
+        if (correspond) {
+          nombreVisible++;
+        }
+      });
+
+      compteur.textContent =
+        nombreVisible +
+        (nombreVisible === 1 ? " membre" : " membres");
+
+      aucunMembre.hidden = nombreVisible > 0;
+    }
+
+    recherche.addEventListener("input", filtrerMembres);
+
+    filtrerMembres();
+  </script>
+
+</body>
+</html>

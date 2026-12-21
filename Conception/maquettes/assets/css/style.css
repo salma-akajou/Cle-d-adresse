@@ -6560,3 +6560,238 @@ textarea.ca-request-control {
     font-size: 15px;
   }
 }
+
+/* =========================================
+   ADMINISTRATION — LISTE DES MEMBRES
+   ========================================= */
+
+/* Titre */
+
+.ca-members-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ca-members-title > i {
+  color: var(--admin-copper-dark);
+  font-size: 36px;
+  line-height: 1;
+}
+
+/* Recherche */
+
+.ca-members-search {
+  position: relative;
+  margin-bottom: 19px;
+}
+
+.ca-members-search > i {
+  position: absolute;
+  top: 50%;
+  left: 17px;
+  color: var(--admin-muted);
+  font-size: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ca-members-search .form-control {
+  min-height: 49px;
+  padding: 12px 17px 12px 49px;
+  border: 1px solid #c6a487;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ca-members-search .form-control::placeholder {
+  color: #878783;
+}
+
+.ca-members-search .form-control:focus {
+  border-color: var(--admin-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+/* Compteur */
+
+.ca-members-count {
+  margin: 0 0 19px;
+  color: var(--admin-copper-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Tableau */
+
+.ca-members-table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.ca-members-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--admin-text);
+  --bs-table-border-color: #e8dccc;
+
+  min-width: 870px;
+  font-size: 12px;
+}
+
+.ca-members-table thead th {
+  padding: 17px 20px;
+  background: #f7f2ec;
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ca-members-table tbody td {
+  padding: 16px 20px;
+}
+
+.ca-members-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ca-members-table tr[hidden] {
+  display: none;
+}
+
+.ca-member-row:hover {
+  background: #fdfbf8;
+}
+
+/* Identité */
+
+.ca-member-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.ca-member-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f0dfca;
+  color: #503a25;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ca-member-name {
+  color: var(--admin-petrol);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Coordonnées */
+
+.ca-member-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--admin-copper-dark);
+  font-size: 12px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.ca-member-email > i {
+  flex-shrink: 0;
+  font-size: 17px;
+}
+
+.ca-member-email > span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ca-member-email:hover {
+  color: var(--admin-petrol);
+}
+
+.ca-member-phone {
+  color: var(--admin-petrol);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ca-member-phone:hover {
+  color: var(--admin-copper-dark);
+}
+
+.ca-members-table time {
+  color: var(--admin-petrol);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Aucun résultat */
+
+.ca-members-table td.ca-members-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.ca-members-empty > i {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--admin-copper-dark);
+  font-size: 28px;
+}
+
+.ca-members-empty p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Adaptation */
+
+@media (max-width: 1199.98px) {
+  .ca-members-table thead th,
+  .ca-members-table tbody td {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ca-members-title {
+    gap: 10px;
+  }
+
+  .ca-members-title > i {
+    font-size: 29px;
+  }
+
+  .ca-members-search .form-control {
+    min-height: 47px;
+    padding-left: 43px;
+    font-size: 11px;
+  }
+
+  .ca-members-search > i {
+    left: 14px;
+    font-size: 18px;
+  }
+
+  .ca-members-count {
+    font-size: 13px;
+  }
+}
