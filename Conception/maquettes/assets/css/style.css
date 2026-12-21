@@ -3077,3 +3077,471 @@ textarea.ca-detail-control {
     margin-top: 0;
   }
 }
+
+/* =========================================
+   MES VISITES — CLÉ D’ADRESSE
+   ========================================= */
+
+.ca-visits-page {
+  padding: 29px 0 36px;
+}
+
+/* Menu actif dans le dropdown */
+
+.ca-member-menu .dropdown-item.active,
+.ca-member-menu .dropdown-item.active:hover {
+  background: #f3e8de;
+  color: var(--ca-copper-dark);
+}
+
+/* Fil d’Ariane */
+
+.ca-visits-breadcrumb {
+  margin: 0 0 27px;
+  font-size: 12px;
+}
+
+.ca-visits-breadcrumb a {
+  color: var(--ca-petrol);
+  text-decoration: none;
+}
+
+.ca-visits-breadcrumb a:hover {
+  color: var(--ca-copper-dark);
+}
+
+.ca-visits-breadcrumb .active {
+  color: var(--ca-muted);
+}
+
+/* En-tête */
+
+.ca-visits-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.ca-visits-heading h1 {
+  margin: 0 0 10px;
+  color: var(--ca-petrol);
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.ca-visits-intro {
+  max-width: 720px;
+  margin: 0;
+  color: var(--ca-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Filtre */
+
+.ca-visits-filter {
+  flex-shrink: 0;
+  width: 240px;
+}
+
+.ca-visits-filter label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ca-petrol);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-visits-filter .form-select {
+  min-height: 42px;
+  border-color: #d6c7b6;
+  border-radius: 7px;
+  color: var(--ca-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.ca-visits-filter .form-select:focus {
+  border-color: var(--ca-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+/* Cartes */
+
+.ca-visit-card {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 23px;
+  margin-bottom: 15px;
+  padding: 11px;
+  border: 1px solid #dccab7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ca-visit-card:last-child {
+  margin-bottom: 0;
+}
+
+.ca-visit-card[hidden] {
+  display: none;
+}
+
+.ca-visit-photo {
+  display: block;
+  width: 100%;
+  height: 145px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Informations */
+
+.ca-visit-content {
+  min-width: 0;
+  padding: 5px 0;
+}
+
+.ca-visit-content h2 {
+  margin: 0 0 7px;
+  color: var(--ca-petrol);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.ca-visit-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 17px;
+  color: var(--ca-muted);
+  font-size: 12px;
+}
+
+.ca-visit-location i {
+  color: var(--ca-copper-dark);
+  font-size: 13px;
+}
+
+.ca-visit-information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+}
+
+.ca-visit-information > div + div {
+  padding-left: 20px;
+  border-left: 1px solid #ddc9b5;
+}
+
+.ca-visit-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ca-muted);
+  font-size: 11px;
+}
+
+.ca-visit-information p {
+  margin: 0;
+  color: var(--ca-text);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.ca-visit-information .ca-visit-date {
+  color: var(--ca-petrol);
+  font-weight: 800;
+}
+
+.ca-visit-response {
+  display: flex;
+  align-items: center;
+}
+
+.ca-visit-response p {
+  color: var(--ca-muted);
+  font-size: 11px;
+}
+
+.ca-visit-information-single {
+  grid-template-columns: 1fr;
+}
+
+/* Statut et actions */
+
+.ca-visit-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  padding: 5px;
+}
+
+.ca-visit-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 118px;
+  padding: 7px 13px;
+  border-radius: 22px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ca-visit-status-confirmed {
+  background: #d9e9eb;
+  color: #245963;
+}
+
+.ca-visit-status-pending {
+  background: #f1dfbf;
+  color: #76501d;
+}
+
+.ca-visit-status-refused {
+  background: #f2d6cd;
+  color: #8c4129;
+}
+
+.ca-visit-status-completed {
+  background: #dfebd7;
+  color: #3e6335;
+}
+
+/* Une seule icône reste automatiquement centrée. */
+
+.ca-visit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+}
+
+.ca-visit-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid var(--ca-petrol);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ca-petrol);
+  font-size: 20px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ca-visit-action:hover {
+  background: #edf3f3;
+  color: var(--ca-petrol-dark);
+}
+
+.ca-visit-delete:hover {
+  border-color: var(--ca-copper-dark);
+  background: #f7ebe3;
+  color: var(--ca-copper-dark);
+}
+
+/* Aucun résultat */
+
+.ca-visits-empty {
+  padding: 42px 20px;
+  border: 1px solid var(--ca-border);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.ca-visits-empty[hidden] {
+  display: none;
+}
+
+.ca-visits-empty > i {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--ca-copper-dark);
+  font-size: 32px;
+}
+
+.ca-visits-empty h2 {
+  margin: 0 0 10px;
+  color: var(--ca-petrol);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ca-visits-empty p {
+  margin: 0;
+  color: var(--ca-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Tablette */
+
+@media (max-width: 1199.98px) {
+  .ca-visit-card {
+    grid-template-columns: 190px minmax(0, 1fr) 125px;
+    gap: 18px;
+  }
+
+  .ca-visit-content h2 {
+    font-size: 17px;
+  }
+
+  .ca-visit-information {
+    gap: 12px;
+  }
+
+  .ca-visit-information > div + div {
+    padding-left: 13px;
+  }
+
+  .ca-visit-information p {
+    font-size: 11px;
+  }
+
+  .ca-visit-status {
+    min-width: 105px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ca-visits-heading {
+    align-items: flex-start;
+  }
+
+  .ca-visits-filter {
+    width: 200px;
+  }
+
+  .ca-visit-card {
+    grid-template-columns: 160px minmax(0, 1fr) 110px;
+    gap: 15px;
+  }
+
+  .ca-visit-photo {
+    height: 160px;
+  }
+
+  .ca-visit-information {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ca-visit-information > div + div {
+    padding: 0;
+    border: 0;
+  }
+
+  .ca-visit-location {
+    margin-bottom: 12px;
+  }
+
+  .ca-visit-actions {
+    gap: 8px;
+  }
+
+  .ca-visit-action {
+    width: 35px;
+    height: 33px;
+    font-size: 18px;
+  }
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-visits-page {
+    padding-top: 23px;
+  }
+
+  .ca-visits-heading {
+    flex-direction: column;
+    gap: 19px;
+    margin-bottom: 23px;
+  }
+
+  .ca-visits-heading h1 {
+    font-size: 32px;
+  }
+
+  .ca-visits-intro {
+    font-size: 12px;
+  }
+
+  .ca-visits-filter {
+    width: 100%;
+  }
+
+  .ca-visit-card {
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 14px;
+    padding: 10px;
+  }
+
+  .ca-visit-photo {
+    height: 155px;
+  }
+
+  .ca-visit-content h2 {
+    font-size: 16px;
+  }
+
+  .ca-visit-location {
+    font-size: 11px;
+  }
+
+  .ca-visit-information p {
+    font-size: 11px;
+  }
+
+  .ca-visit-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 2px 2px;
+    border-top: 1px solid var(--ca-border);
+  }
+
+  .ca-visit-actions {
+    width: 95px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .ca-visit-card {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-visit-photo {
+    height: 180px;
+  }
+
+  .ca-visit-content {
+    padding: 4px;
+  }
+
+  .ca-visit-content h2 {
+    font-size: 19px;
+  }
+
+  .ca-visit-side {
+    grid-column: auto;
+  }
+}
