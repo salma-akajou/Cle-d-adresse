@@ -5534,3 +5534,337 @@ select.ca-housing-filter-control {
     font-size: 12px;
   }
 }
+
+/* =========================================
+   ADMINISTRATION — FORMULAIRE LOGEMENT
+   ========================================= */
+
+.ca-housing-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--admin-copper-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ca-housing-form-back:hover {
+  color: var(--admin-petrol);
+}
+
+/* Carte du formulaire */
+
+.ca-housing-form {
+  padding: 24px;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Sections */
+
+.ca-housing-form-section + .ca-housing-form-section {
+  margin-top: 25px;
+  padding-top: 23px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.ca-housing-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 21px;
+}
+
+.ca-housing-form-heading > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: var(--admin-copper-dark);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-housing-form-heading h2 {
+  margin: 0;
+  color: var(--admin-petrol);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+/* Champs */
+
+.ca-housing-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--admin-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-housing-label > span {
+  color: var(--admin-copper-dark);
+}
+
+.ca-housing-label > small {
+  margin-left: 4px;
+  color: var(--admin-muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.ca-housing-control {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #cec5ba;
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+select.ca-housing-control {
+  padding-right: 35px;
+}
+
+textarea.ca-housing-control {
+  min-height: 115px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.ca-housing-control::placeholder {
+  color: #90938d;
+}
+
+.ca-housing-control:focus {
+  border-color: var(--admin-petrol);
+  box-shadow: 0 0 0 3px rgb(23 63 73 / 8%);
+}
+
+/* Champs fichiers */
+
+input[type="file"].ca-housing-control {
+  padding: 8px 12px;
+}
+
+input[type="file"].ca-housing-control::file-selector-button {
+  margin: -8px 12px -8px -12px;
+  padding: 11px 14px;
+  border: 0;
+  border-right: 1px solid #cec5ba;
+  background: #f4efe8;
+  color: var(--admin-petrol);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+input[type="file"].ca-housing-control::file-selector-button:hover {
+  background: #ece3d8;
+}
+
+/* Montant calculé */
+
+.ca-housing-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 7px;
+  background: #f3ede4;
+}
+
+.ca-housing-total > span {
+  color: var(--admin-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ca-housing-total > output {
+  color: var(--admin-petrol);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* Photos */
+
+.ca-housing-help {
+  margin: 7px 0 0;
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ca-housing-main-preview {
+  display: block;
+  width: min(100%, 620px);
+  height: 235px;
+  margin-top: 13px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.ca-housing-main-preview[hidden] {
+  display: none;
+}
+
+.ca-housing-photo-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.ca-housing-photo-previews:empty {
+  display: none;
+}
+
+.ca-housing-photo-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: #f3ede4;
+}
+
+.ca-housing-photo-preview > img {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+}
+
+.ca-housing-remove-photo {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid #ddd4c9;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--admin-petrol);
+  font-size: 11px;
+}
+
+.ca-housing-remove-photo:hover {
+  background: #f7e9df;
+  color: var(--admin-copper-dark);
+}
+
+/* Actions */
+
+.ca-housing-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.ca-housing-cancel {
+  border-color: var(--admin-petrol);
+  background: #fff;
+  color: var(--admin-petrol);
+}
+
+.ca-housing-cancel:hover {
+  background: #edf3f3;
+  color: var(--admin-petrol-dark);
+}
+
+/* Message de démonstration */
+
+.ca-housing-form-message {
+  margin: 18px 0 0;
+  padding: 12px 15px;
+  border-radius: 7px;
+  background: #edf3f3;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ca-housing-form-message[hidden] {
+  display: none;
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-housing-form {
+    padding: 19px 16px;
+  }
+
+  .ca-housing-form-heading {
+    gap: 10px;
+  }
+
+  .ca-housing-form-heading h2 {
+    font-size: 19px;
+  }
+
+  .ca-housing-form-heading > span {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  .ca-housing-total {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px;
+  }
+
+  .ca-housing-total > output {
+    font-size: 23px;
+    text-align: left;
+  }
+
+  .ca-housing-main-preview {
+    height: 200px;
+  }
+
+  .ca-housing-photo-previews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ca-housing-photo-preview > img {
+    height: 120px;
+  }
+
+  .ca-housing-form-actions {
+    gap: 10px;
+  }
+
+  .ca-housing-form-actions .ca-admin-button {
+    flex-grow: 1;
+    padding-right: 12px;
+    padding-left: 12px;
+    font-size: 11px;
+  }
+}

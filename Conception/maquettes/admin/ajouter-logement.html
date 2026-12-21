@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ajouter un logement — Clé d’Adresse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-admin">
+
+  <!-- SIDEBAR -->
+  <aside
+    class="ca-admin-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="sidebarAdmin"
+    aria-labelledby="titreSidebar"
+  >
+    <div class="ca-admin-sidebar-heading">
+      <a class="ca-admin-brand" href="tableau-de-bord.html">
+        <span class="ca-admin-brand-icon" aria-hidden="true">
+          <i class="bi bi-house-door"></i>
+          <i class="bi bi-key"></i>
+        </span>
+
+        <span>
+          <strong id="titreSidebar">Clé d’Adresse</strong>
+          <small>Administration</small>
+        </span>
+      </a>
+
+      <button
+        class="btn-close d-lg-none"
+        type="button"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#sidebarAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+    </div>
+
+    <nav class="ca-admin-nav" aria-label="Navigation administration">
+      <a class="ca-admin-nav-link" href="tableau-de-bord.html">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <span>Tableau de bord</span>
+      </a>
+
+      <a class="ca-admin-nav-link active" href="logements.html">
+        <i class="bi bi-buildings" aria-hidden="true"></i>
+        <span>Logements</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="visites.html">
+        <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+        <span>Visites</span>
+        <span class="ca-admin-nav-badge">5</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="membres.html">
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Membres</span>
+      </a>
+    </nav>
+
+    <div class="ca-admin-sidebar-bottom">
+      <a class="ca-admin-nav-link" href="../public/accueil.html">
+        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        <span>Voir le site</span>
+      </a>
+
+      <a class="ca-admin-nav-link" href="../public/connexion.html">
+        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span>Déconnexion</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="ca-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="ca-admin-topbar">
+      <div class="ca-admin-topbar-left">
+        <button
+          class="ca-admin-menu-button d-lg-none"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarAdmin"
+          aria-controls="sidebarAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span>Administration</span>
+      </div>
+
+      <div class="ca-admin-user">
+        <span class="ca-admin-avatar" aria-hidden="true">NA</span>
+
+        <div>
+          <strong>Nadia Ahmed</strong>
+          <span>Administratrice</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="ca-admin-content">
+
+      <a class="ca-housing-form-back" href="logements.html">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Retour aux logements
+      </a>
+
+      <div class="ca-admin-page-heading">
+        <div>
+          <h1>Ajouter un logement</h1>
+
+          <p>
+            Renseignez les informations du bien et ajoutez ses photos.
+          </p>
+        </div>
+      </div>
+
+      <form
+        class="ca-housing-form"
+        id="formulaireLogement"
+        method="post"
+        enctype="multipart/form-data"
+      >
+
+        <!-- INFORMATIONS -->
+        <section
+          class="ca-housing-form-section"
+          aria-labelledby="titreInformations"
+        >
+          <div class="ca-housing-form-heading">
+            <span aria-hidden="true">01</span>
+            <h2 id="titreInformations">Informations du logement</h2>
+          </div>
+
+          <div class="row g-3">
+
+            <div class="col-12">
+              <label class="ca-housing-label" for="titre">
+                Titre de l’annonce <span>*</span>
+              </label>
+
+              <input
+                class="form-control ca-housing-control"
+                type="text"
+                id="titre"
+                name="titre"
+                placeholder="Appartement lumineux avec balcon"
+                required
+              >
+            </div>
+
+            <div class="col-md-6">
+              <label class="ca-housing-label" for="type">
+                Type de logement <span>*</span>
+              </label>
+
+              <select
+                class="form-select ca-housing-control"
+                id="type"
+                name="type"
+                required
+              >
+                <option value="">Choisir un type</option>
+                <option value="APPARTEMENT">Appartement</option>
+                <option value="MAISON">Maison</option>
+                <option value="STUDIO">Studio</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="ca-housing-label" for="commune">
+                Commune <span>*</span>
+              </label>
+
+              <input
+                class="form-control ca-housing-control"
+                type="text"
+                id="commune"
+                name="commune"
+                placeholder="Mamoudzou"
+                required
+              >
+            </div>
+
+            <div class="col-12">
+              <label class="ca-housing-label" for="adresse">
+                Adresse <span>*</span>
+              </label>
+
+              <input
+                class="form-control ca-housing-control"
+                type="text"
+                id="adresse"
+                name="adresse"
+                placeholder="Adresse du logement"
+                required
+              >
+            </div>
+
+            <div class="col-md-4">
+              <label class="ca-housing-label" for="surface">
+                Surface (m²) <span>*</span>
+              </label>
+
+              <input
+                class="form-control ca-housing-control"
+                type="number"
+                id="surface"
+                name="surface"
+                min="0.01"
+                step="0.01"
+                placeholder="65"
+                required
+              >
+            </div>
+
+            <div class="col-md-4">
+              <label class="ca-housing-label" for="nbPieces">
+                Nombre de pièces <span>*</span>
+              </label>
+
+              <input
+                class="form-control ca-housing-control"
+                type="number"
+                id="nbPieces"
+                name="nb_pieces"
+                min="1"
+                step="1"
+                placeholder="3"
+                required
+              >
+            </div>
+
+            <div class="col-md-4">
+              <label class="ca-housing-label" for="statut">
+                Statut <span>*</span>
+              </label>
+
+              <select
+                class="form-select ca-housing-control"
+                id="statut"
+                name="statut"
+                required
+              >
+                <option value="DISPONIBLE">Disponible</option>
+                <option value="LOUE">Loué</option>
+                <option value="RETIRE">Retiré</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="ca-housing-label" for="description">
+                Description <span>*</span>
+              </label>
+
+              <textarea
+                class="form-control ca-housing-control"
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="Décrivez les pièces, l’ambiance et les atouts du logement..."
+                required
+              ></textarea>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- LOYER -->
+        <section
+          class="ca-housing-form-section"
+          aria-labelledby="titreLoyer"
+        >
+          <div class="ca-housing-form-heading">
+            <span aria-hidden="true">02</span>
+            <h2 id="titreLoyer">Loyer et charges</h2>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="ca-housing-label" for="loyer">
+                Loyer hors charges (€ / mois) <span>*</span>
+              </label>
+
+              <input
+                class="form-control ca-housing-control"
+                type="number"
+                id="loyer"
+                name="loyer_hors_charges"
+                min="0.01"
+                step="0.01"
+                placeholder="640"
+                required
+              >
+            </div>
+
+            <div class="col-md-6">
+              <label class="ca-housing-label" for="charges">
+                Charges mensuelles (€ / mois) <span>*</span>
+              </label>
+
+              <input
+                class="form-control ca-housing-control"
+                type="number"
+                id="charges"
+                name="charges_mensuelles"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="ca-housing-total">
+            <span>Montant mensuel charges comprises</span>
+
+            <output
+              id="montantTotal"
+              for="loyer charges"
+              aria-live="polite"
+            >
+              0 € / mois
+            </output>
+          </div>
+        </section>
+
+        <!-- PHOTOS -->
+        <section
+          class="ca-housing-form-section"
+          aria-labelledby="titrePhotos"
+        >
+          <div class="ca-housing-form-heading">
+            <span aria-hidden="true">03</span>
+            <h2 id="titrePhotos">Photos du logement</h2>
+          </div>
+
+          <div class="mb-4">
+            <label class="ca-housing-label" for="photoPrincipale">
+              Photo principale <span>*</span>
+            </label>
+
+            <input
+              class="form-control ca-housing-control"
+              type="file"
+              id="photoPrincipale"
+              name="photo_principale"
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="aidePhotoPrincipale"
+              required
+            >
+
+            <p class="ca-housing-help" id="aidePhotoPrincipale">
+              Cette photo apparaîtra sur les cartes des annonces.
+            </p>
+
+            <img
+              class="ca-housing-main-preview"
+              id="apercuPrincipal"
+              alt="Aperçu de la photo principale sélectionnée"
+              hidden
+            >
+          </div>
+
+          <div>
+            <label class="ca-housing-label" for="photosSupplementaires">
+              Photos supplémentaires
+              <small>(facultatif)</small>
+            </label>
+
+            <input
+              class="form-control ca-housing-control"
+              type="file"
+              id="photosSupplementaires"
+              name="photos_supplementaires[]"
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="aidePhotosSupplementaires"
+              multiple
+            >
+
+            <p class="ca-housing-help" id="aidePhotosSupplementaires">
+              Vous pouvez sélectionner plusieurs photos.
+              Formats JPG, PNG ou WebP.
+            </p>
+
+            <div
+              class="ca-housing-photo-previews"
+              id="apercusSupplementaires"
+            ></div>
+          </div>
+
+        </section>
+
+        <!-- ACTIONS -->
+        <div class="ca-housing-form-actions">
+          <a
+            class="ca-admin-button ca-housing-cancel"
+            href="logements.html"
+          >
+            Annuler
+          </a>
+
+          <button
+            class="ca-admin-button ca-admin-button-primary"
+            type="submit"
+          >
+            Enregistrer le logement
+          </button>
+        </div>
+
+        <p
+          class="ca-housing-form-message"
+          id="messageFormulaire"
+          role="status"
+          hidden
+        ></p>
+
+      </form>
+
+      <footer class="ca-admin-footer">
+        Clé d’Adresse · Administration
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // CALCUL DU MONTANT MENSUEL
+    const loyer = document.getElementById("loyer");
+    const charges = document.getElementById("charges");
+    const montantTotal = document.getElementById("montantTotal");
+
+    function calculerTotal() {
+      const montantLoyer = Number(loyer.value) || 0;
+      const montantCharges = Number(charges.value) || 0;
+
+      const total = montantLoyer + montantCharges;
+
+      montantTotal.textContent =
+        total.toLocaleString("fr-FR", {
+          style: "currency",
+          currency: "EUR",
+          maximumFractionDigits: 2
+        }) + " / mois";
+    }
+
+    loyer.addEventListener("input", calculerTotal);
+    charges.addEventListener("input", calculerTotal);
+
+    calculerTotal();
+
+    // FORMATS ACCEPTÉS POUR LES APERÇUS
+    const formatsImages = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    // PHOTO PRINCIPALE
+    const photoPrincipale = document.getElementById("photoPrincipale");
+    const apercuPrincipal = document.getElementById("apercuPrincipal");
+
+    let urlPrincipale = null;
+
+    photoPrincipale.addEventListener("change", function () {
+      if (urlPrincipale) {
+        URL.revokeObjectURL(urlPrincipale);
+        urlPrincipale = null;
+      }
+
+      apercuPrincipal.hidden = true;
+      apercuPrincipal.removeAttribute("src");
+
+      photoPrincipale.setCustomValidity("");
+
+      const fichier = photoPrincipale.files[0];
+
+      if (!fichier) {
+        return;
+      }
+
+      if (!formatsImages.includes(fichier.type)) {
+        photoPrincipale.setCustomValidity(
+          "Choisissez une image JPG, PNG ou WebP."
+        );
+
+        photoPrincipale.reportValidity();
+        return;
+      }
+
+      urlPrincipale = URL.createObjectURL(fichier);
+      apercuPrincipal.src = urlPrincipale;
+      apercuPrincipal.hidden = false;
+    });
+
+    // PHOTOS SUPPLÉMENTAIRES
+    const photosSupplementaires =
+      document.getElementById("photosSupplementaires");
+
+    const apercusSupplementaires =
+      document.getElementById("apercusSupplementaires");
+
+    let fichiersSupplementaires = [];
+    let urlsSupplementaires = [];
+
+    function afficherPhotosSupplementaires() {
+      // Libérer les anciens aperçus.
+      urlsSupplementaires.forEach(function (url) {
+        URL.revokeObjectURL(url);
+      });
+
+      urlsSupplementaires = [];
+      apercusSupplementaires.replaceChildren();
+
+      fichiersSupplementaires.forEach(function (fichier, index) {
+        const cadre = document.createElement("div");
+        cadre.className = "ca-housing-photo-preview";
+
+        const image = document.createElement("img");
+        const url = URL.createObjectURL(fichier);
+
+        urlsSupplementaires.push(url);
+
+        image.src = url;
+        image.alt = "Aperçu : " + fichier.name;
+
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className = "ca-housing-remove-photo";
+        bouton.setAttribute(
+          "aria-label",
+          "Retirer la photo " + fichier.name
+        );
+
+        const icone = document.createElement("i");
+        icone.className = "bi bi-x-lg";
+        icone.setAttribute("aria-hidden", "true");
+
+        bouton.appendChild(icone);
+
+        bouton.addEventListener("click", function () {
+          fichiersSupplementaires.splice(index, 1);
+
+          // Mettre à jour les fichiers réellement sélectionnés.
+          const selection = new DataTransfer();
+
+          fichiersSupplementaires.forEach(function (photo) {
+            selection.items.add(photo);
+          });
+
+          photosSupplementaires.files = selection.files;
+
+          afficherPhotosSupplementaires();
+          photosSupplementaires.focus();
+        });
+
+        cadre.append(image, bouton);
+        apercusSupplementaires.appendChild(cadre);
+      });
+    }
+
+    photosSupplementaires.addEventListener("change", function () {
+      photosSupplementaires.setCustomValidity("");
+
+      const fichiers = Array.from(photosSupplementaires.files);
+
+      const formatInvalide = fichiers.some(function (fichier) {
+        return !formatsImages.includes(fichier.type);
+      });
+
+      if (formatInvalide) {
+        fichiersSupplementaires = [];
+        afficherPhotosSupplementaires();
+
+        photosSupplementaires.setCustomValidity(
+          "Sélectionnez uniquement des images JPG, PNG ou WebP."
+        );
+
+        photosSupplementaires.reportValidity();
+        return;
+      }
+
+      fichiersSupplementaires = fichiers;
+      afficherPhotosSupplementaires();
+    });
+
+    // MAQUETTE : AUCUN ENREGISTREMENT EN BASE
+    const formulaire = document.getElementById("formulaireLogement");
+    const message = document.getElementById("messageFormulaire");
+
+    formulaire.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      message.hidden = false;
+      message.textContent =
+        "Maquette : le formulaire est valide. " +
+        "Le logement et ses photos seront enregistrés après " +
+        "l’intégration du traitement PHP.";
+    });
+  </script>
+
+</body>
+</html>
