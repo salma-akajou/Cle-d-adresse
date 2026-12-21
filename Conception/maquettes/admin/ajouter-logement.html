@@ -606,25 +606,34 @@
     photosSupplementaires.addEventListener("change", function () {
       photosSupplementaires.setCustomValidity("");
 
-      const fichiers = Array.from(photosSupplementaires.files);
+      // Chaque sélection s'ajoute aux photos déjà choisies,
+      // au lieu de les remplacer.
+      const nouveauxFichiers = Array.from(photosSupplementaires.files);
 
-      const formatInvalide = fichiers.some(function (fichier) {
+      const formatInvalide = nouveauxFichiers.some(function (fichier) {
         return !formatsImages.includes(fichier.type);
       });
 
       if (formatInvalide) {
-        fichiersSupplementaires = [];
-        afficherPhotosSupplementaires();
-
         photosSupplementaires.setCustomValidity(
           "Sélectionnez uniquement des images JPG, PNG ou WebP."
         );
 
         photosSupplementaires.reportValidity();
-        return;
+      } else {
+        fichiersSupplementaires =
+          fichiersSupplementaires.concat(nouveauxFichiers);
       }
 
-      fichiersSupplementaires = fichiers;
+      // Synchroniser le champ avec la liste complète des photos.
+      const selection = new DataTransfer();
+
+      fichiersSupplementaires.forEach(function (photo) {
+        selection.items.add(photo);
+      });
+
+      photosSupplementaires.files = selection.files;
+
       afficherPhotosSupplementaires();
     });
 
