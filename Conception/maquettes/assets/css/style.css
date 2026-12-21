@@ -4424,3 +4424,816 @@ textarea.ca-detail-control {
     width: 100%;
   }
 }
+
+/* =========================================
+   ADMINISTRATION — STRUCTURE COMMUNE
+   ========================================= */
+
+.ca-admin {
+  --admin-sidebar-width: 235px;
+  --admin-petrol: #173f49;
+  --admin-petrol-dark: #10313a;
+  --admin-copper: #ba7954;
+  --admin-copper-dark: #9c5c39;
+  --admin-background: #faf7f2;
+  --admin-border: #e0d2c2;
+  --admin-text: #263b40;
+  --admin-muted: #737878;
+
+  margin: 0;
+  background: var(--admin-background);
+  color: var(--admin-text);
+  font-family: "Manrope", sans-serif;
+}
+
+/* Sidebar */
+
+.ca-admin-sidebar {
+  --bs-offcanvas-width: 235px;
+  --bs-offcanvas-bg: #fff;
+
+  display: flex;
+  flex-direction: column;
+  padding: 25px 13px 17px;
+  background: #fff;
+  border-right: 1px solid var(--admin-border);
+}
+
+.ca-admin-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 39px;
+  padding: 0 9px;
+}
+
+.ca-admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--admin-petrol);
+  text-decoration: none;
+}
+
+.ca-admin-brand:hover {
+  color: var(--admin-petrol);
+}
+
+.ca-admin-brand strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.9px;
+  white-space: nowrap;
+}
+
+.ca-admin-brand small {
+  display: block;
+  margin-top: 5px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.ca-admin-brand-icon {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 39px;
+  height: 47px;
+  color: var(--admin-copper);
+}
+
+.ca-admin-brand-icon .bi-house-door {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.ca-admin-brand-icon .bi-key {
+  position: absolute;
+  right: -1px;
+  bottom: -3px;
+  padding-left: 2px;
+  background: #fff;
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* Navigation */
+
+.ca-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ca-admin-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: 7px;
+  color: var(--admin-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.ca-admin-nav-link > i {
+  flex-shrink: 0;
+  color: var(--admin-petrol);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.ca-admin-nav-link:hover {
+  background: #f6f2ec;
+  color: var(--admin-petrol);
+}
+
+.ca-admin-nav-link.active {
+  background: #e5eff0;
+  color: var(--admin-petrol);
+  font-weight: 800;
+}
+
+.ca-admin-nav-link.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  border-radius: 7px 0 0 7px;
+  background: var(--admin-copper);
+}
+
+.ca-admin-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--admin-copper-dark);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ca-admin-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid var(--admin-border);
+}
+
+.ca-admin-sidebar-bottom .ca-admin-nav-link {
+  margin-top: 4px;
+}
+
+/* Barre supérieure */
+
+.ca-admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 66px;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--admin-border);
+  background: var(--admin-background);
+}
+
+.ca-admin-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--admin-petrol);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ca-admin-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--admin-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--admin-petrol);
+  font-size: 23px;
+}
+
+.ca-admin-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ca-admin-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #f0e5d5;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ca-admin-user strong {
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ca-admin-user div > span {
+  margin-left: 4px;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+
+/* Contenu */
+
+.ca-admin-content {
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.ca-admin-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 26px;
+}
+
+.ca-admin-page-heading h1 {
+  margin: 0 0 7px;
+  color: var(--admin-petrol);
+  font-size: clamp(25px, 2.6vw, 35px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.ca-admin-page-heading p {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Boutons communs */
+
+.ca-admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 10px;
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.ca-admin-button > i {
+  font-size: 18px;
+}
+
+.ca-admin-button-primary {
+  border-color: var(--admin-petrol);
+  background: var(--admin-petrol);
+  color: #fff;
+}
+
+.ca-admin-button-primary:hover {
+  border-color: var(--admin-petrol-dark);
+  background: var(--admin-petrol-dark);
+  color: #fff;
+}
+
+.ca-admin-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--admin-copper-dark);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ca-admin-text-link:hover {
+  color: var(--admin-petrol);
+}
+
+.ca-admin-text-link > i {
+  font-size: 15px;
+}
+
+/* Statistiques */
+
+.ca-admin-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 100%;
+  min-height: 102px;
+  padding: 17px;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ca-admin-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 53px;
+  height: 56px;
+  border-radius: 9px;
+  background: #faf4ec;
+  color: var(--admin-copper-dark);
+  font-size: 29px;
+}
+
+.ca-admin-stat strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--admin-petrol);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.ca-admin-stat h2 {
+  margin: 0;
+  color: var(--admin-text);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Panneaux */
+
+.ca-admin-panel {
+  padding: 18px;
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ca-admin-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+}
+
+.ca-admin-panel-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--admin-petrol);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.ca-admin-panel-heading h2 > i {
+  color: var(--admin-copper-dark);
+  font-size: 21px;
+}
+
+/* Tableau des demandes */
+
+.ca-admin-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--admin-text);
+  --bs-table-border-color: #ece2d8;
+
+  min-width: 560px;
+  font-size: 11px;
+}
+
+.ca-admin-table thead th {
+  padding: 11px 12px;
+  border-bottom: 0;
+  background: #f4efe8;
+  color: var(--admin-text);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ca-admin-table thead th:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.ca-admin-table thead th:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.ca-admin-table tbody td {
+  padding: 14px 12px;
+}
+
+.ca-admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ca-admin-table small {
+  display: block;
+  margin-top: 4px;
+  color: var(--admin-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ca-admin-table-name {
+  color: var(--admin-petrol);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ca-admin-table-title {
+  display: block;
+  min-width: 170px;
+  color: var(--admin-text);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ca-admin-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: var(--admin-copper-dark);
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.ca-admin-eye:hover {
+  background: #f8eee5;
+  color: var(--admin-petrol);
+}
+
+/* Prochaines visites */
+
+.ca-admin-appointment {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid #ece2d8;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ca-admin-appointment:first-child {
+  padding-top: 5px;
+  border-top: 0;
+}
+
+.ca-admin-appointment:last-child {
+  padding-bottom: 0;
+}
+
+.ca-admin-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 54px;
+  min-height: 57px;
+  border-radius: 8px;
+  background: #faf4ec;
+}
+
+.ca-admin-date-block strong {
+  color: var(--admin-petrol);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ca-admin-date-block > span {
+  margin-top: 3px;
+  color: var(--admin-copper-dark);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ca-admin-appointment-content {
+  min-width: 0;
+  padding-left: 13px;
+  border-left: 1px solid var(--admin-border);
+}
+
+.ca-admin-appointment h3 {
+  margin: 0 0 4px;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.ca-admin-appointment p {
+  margin: 0 0 4px;
+  color: var(--admin-text);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ca-admin-appointment small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.ca-admin-appointment:hover h3 {
+  color: var(--admin-copper-dark);
+}
+
+/* Logements récents */
+
+.ca-admin-property {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  height: 100%;
+  min-height: 155px;
+  overflow: hidden;
+  border: 1px solid #e9dfd3;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ca-admin-property > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 155px;
+  object-fit: cover;
+}
+
+.ca-admin-property-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px;
+}
+
+.ca-admin-property h3 {
+  margin: 0 0 8px;
+  color: var(--admin-petrol);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+.ca-admin-property p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+.ca-admin-property-status {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 13px;
+  background: #e4f0dc;
+  color: #3b6432;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.ca-admin-property-content > strong {
+  margin-top: auto;
+  color: var(--admin-copper-dark);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ca-admin-property-content > strong small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ca-admin-property:hover {
+  border-color: var(--admin-copper);
+}
+
+/* Pied de page */
+
+.ca-admin-footer {
+  margin-top: 23px;
+  padding-top: 14px;
+  border-top: 1px solid var(--admin-border);
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+/* Navigation clavier */
+
+.ca-admin a:focus-visible,
+.ca-admin button:focus-visible {
+  outline: 2px solid var(--admin-copper);
+  outline-offset: 3px;
+}
+
+/* Bureau */
+
+@media (min-width: 992px) {
+  .ca-admin-sidebar.offcanvas-lg {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1030;
+    width: var(--admin-sidebar-width);
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    background: #fff !important;
+  }
+
+  .ca-admin-main {
+    margin-left: var(--admin-sidebar-width);
+  }
+}
+
+/* Tablette */
+
+@media (max-width: 1199.98px) {
+  .ca-admin-content {
+    padding: 24px;
+  }
+
+  .ca-admin-stat {
+    min-height: 95px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ca-admin-sidebar {
+    padding-top: 22px;
+  }
+
+  .ca-admin-sidebar-heading {
+    margin-bottom: 28px;
+  }
+
+  .ca-admin-sidebar-heading .btn-close {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    font-size: 10px;
+  }
+
+  .ca-admin-topbar {
+    padding: 12px 22px;
+  }
+
+  .ca-admin-content {
+    padding: 24px 22px;
+  }
+
+  .ca-admin-property {
+    min-height: 170px;
+  }
+
+  .ca-admin-property > img {
+    min-height: 170px;
+  }
+}
+
+/* Téléphone */
+
+@media (max-width: 767.98px) {
+  .ca-admin-topbar {
+    gap: 12px;
+    padding: 11px 16px;
+  }
+
+  .ca-admin-topbar-left {
+    font-size: 13px;
+  }
+
+  .ca-admin-user {
+    gap: 8px;
+  }
+
+  .ca-admin-user strong {
+    display: block;
+    font-size: 11px;
+  }
+
+  .ca-admin-user div > span {
+    display: block;
+    margin: 2px 0 0;
+    font-size: 9px;
+  }
+
+  .ca-admin-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .ca-admin-content {
+    padding: 23px 16px;
+  }
+
+  .ca-admin-page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+  }
+
+  .ca-admin-page-heading h1 {
+    font-size: 29px;
+  }
+
+  .ca-admin-page-heading p {
+    font-size: 11px;
+  }
+
+  .ca-admin-stat {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .ca-admin-stat strong {
+    font-size: 31px;
+  }
+
+  .ca-admin-panel {
+    padding: 15px;
+  }
+
+  .ca-admin-panel-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 11px;
+  }
+
+  .ca-admin-panel-heading h2 {
+    font-size: 18px;
+  }
+
+  .ca-admin-property {
+    min-height: 170px;
+  }
+
+  .ca-admin-property h3 {
+    font-size: 15px;
+  }
+
+  .ca-admin-property p {
+    font-size: 11px;
+  }
+
+  .ca-admin-property-content > strong {
+    font-size: 20px;
+  }
+}
