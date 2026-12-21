@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Les annonces — Clé d’Adresse</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="ca-site">
+
+  <!-- NAVBAR -->
+  <header class="ca-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container ca-container">
+
+        <a class="navbar-brand ca-brand" href="accueil.html">
+          <span class="ca-brand-icon" aria-hidden="true">
+            <i class="bi bi-house-door"></i>
+            <i class="bi bi-key"></i>
+          </span>
+
+          <span>Clé d’Adresse</span>
+        </a>
+
+        <button
+          class="navbar-toggler ca-menu-toggle"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navigation"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Afficher le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+
+          <ul class="navbar-nav mx-auto ca-nav-links">
+            <li class="nav-item">
+              <a class="nav-link" href="accueil.html">Accueil</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="accueil.html#apropos">
+                À propos
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                href="annonces.html"
+                aria-current="page"
+              >
+                Les annonces
+              </a>
+            </li>
+          </ul>
+
+          <div class="ca-nav-actions">
+            <a href="connexion.html" class="ca-login-link">
+              Connexion
+            </a>
+
+            <a
+              href="inscription.html"
+              class="ca-button ca-button-primary ca-button-small"
+            >
+              Créer un compte
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="ca-catalog-page">
+    <div class="container ca-container">
+
+      <nav class="ca-catalog-breadcrumb" aria-label="Fil d’Ariane">
+        <a href="accueil.html">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Les annonces</span>
+      </nav>
+
+      <!-- INTRODUCTION -->
+      <header class="ca-catalog-intro">
+        <div>
+          <p class="ca-eyebrow">À chaque envie, une adresse</p>
+
+          <h1>Trouvez votre prochain chez-vous.</h1>
+
+          <p class="ca-catalog-description">
+            Appartement, maison ou studio : découvrez les logements
+            disponibles et affinez votre recherche.
+          </p>
+        </div>
+
+        <div class="ca-catalog-roofs" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+      </header>
+
+      <!-- FILTRES -->
+      <section
+        class="ca-catalog-filters"
+        aria-label="Filtrer les annonces"
+      >
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <label for="commune" class="ca-search-label">
+              Commune
+            </label>
+
+            <select
+              id="commune"
+              class="form-select ca-search-input"
+              aria-controls="liste-annonces"
+            >
+              <option value="">Toutes les communes</option>
+              <option value="Mamoudzou">Mamoudzou</option>
+              <option value="Koungou">Koungou</option>
+              <option value="Tsingoni">Tsingoni</option>
+              <option value="Dembeni">Dembéni</option>
+              <option value="Chirongui">Chirongui</option>
+              <option value="Bandrele">Bandrélé</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="type" class="ca-search-label">
+              Type de logement
+            </label>
+
+            <select
+              id="type"
+              class="form-select ca-search-input"
+              aria-controls="liste-annonces"
+            >
+              <option value="">Tous les types</option>
+              <option value="APPARTEMENT">Appartement</option>
+              <option value="MAISON">Maison</option>
+              <option value="STUDIO">Studio</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="budget" class="ca-search-label">
+              Budget maximum
+            </label>
+
+            <input
+              type="number"
+              id="budget"
+              class="form-control ca-search-input"
+              placeholder="Ex. : 700 €"
+              min="0"
+              step="0.01"
+              aria-label="Budget mensuel maximum, charges comprises, en euros"
+              aria-controls="liste-annonces"
+            >
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ANNONCES -->
+      <section aria-labelledby="titre-logements">
+
+        <div class="ca-catalog-list-heading">
+          <h2 id="titre-logements" class="ca-section-title">
+            Les logements disponibles
+          </h2>
+
+          <span
+            id="nombre-annonces"
+            class="ca-catalog-count"
+            role="status"
+          ></span>
+        </div>
+
+        <div id="liste-annonces" class="row g-4"></div>
+
+        <div
+          id="aucun-resultat"
+          class="ca-catalog-empty"
+          role="status"
+          hidden
+        >
+          <i class="bi bi-house-door" aria-hidden="true"></i>
+
+          <h3>Aucun logement trouvé</h3>
+
+          <p>
+            Essayez une autre commune, un autre type
+            ou un budget plus élevé.
+          </p>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="ca-catalog-bottom">
+          <p id="resume-pagination"></p>
+
+          <nav aria-label="Pagination des annonces">
+            <div id="pagination" class="ca-catalog-pagination"></div>
+          </nav>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ca-footer">
+    <div class="container ca-container">
+      <div class="row g-4">
+
+        <div class="col-lg-4">
+          <a class="ca-brand" href="accueil.html">
+            <span class="ca-brand-icon" aria-hidden="true">
+              <i class="bi bi-house-door"></i>
+              <i class="bi bi-key"></i>
+            </span>
+
+            <span>Clé d’Adresse</span>
+          </a>
+
+          <p class="ca-footer-tagline">
+            Des clés pour vos nouveaux départs.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Explorer</h2>
+
+          <ul>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="accueil.html#apropos">À propos</a></li>
+            <li><a href="annonces.html">Les annonces</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h2>Mon espace</h2>
+
+          <ul>
+            <li><a href="../membre/favoris.html">Mes favoris</a></li>
+            <li><a href="../membre/visites.html">Mes visites</a></li>
+            <li><a href="../membre/profil.html">Mon profil</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h2>L’agence</h2>
+
+          <ul>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Adresse de l’agence
+            </li>
+
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              Téléphone de l’agence
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="ca-footer-bottom">
+        © Clé d’Adresse — Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODÈLE D’UNE CARTE -->
+  <template id="modele-annonce">
+    <div class="col-lg-6">
+      <article class="ca-catalog-card">
+
+        <div class="ca-catalog-photo-wrap">
+          <a class="ca-catalog-photo-link">
+            <img class="ca-catalog-photo" loading="lazy" alt="">
+          </a>
+
+          <a
+            href="connexion.html"
+            class="ca-favorite"
+            title="Ajouter aux favoris"
+          >
+            <i class="bi bi-heart" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="ca-catalog-card-content">
+          <span class="ca-property-type"></span>
+
+          <h3>
+            <a class="ca-catalog-title-link"></a>
+          </h3>
+
+          <p class="ca-property-location">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <span class="ca-catalog-commune"></span>
+          </p>
+
+          <div class="ca-property-features">
+            <span>
+              <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+              <span class="ca-catalog-surface"></span>
+            </span>
+
+            <span>
+              <i class="bi bi-door-open" aria-hidden="true"></i>
+              <span class="ca-catalog-pieces"></span>
+            </span>
+          </div>
+
+          <div class="ca-catalog-price">
+            <strong></strong>
+            <small>Charges comprises</small>
+          </div>
+
+          <a class="ca-catalog-discover">
+            Découvrir
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+      </article>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /*
+      Annonces fictives pour tester la maquette.
+      Les photos sont réutilisées sur la deuxième page.
+      Ces données seront ensuite récupérées depuis MySQL.
+    */
+    const logements = [
+      {
+        id: 1,
+        titre: "Appartement lumineux avec balcon",
+        commune: "Mamoudzou",
+        type: "APPARTEMENT",
+        surface: 65,
+        pieces: 3,
+        loyer: 640,
+        charges: 50,
+        photo: "appartement-balcon.png"
+      },
+      {
+        id: 2,
+        titre: "Maison au calme avec terrasse",
+        commune: "Tsingoni",
+        type: "MAISON",
+        surface: 90,
+        pieces: 4,
+        loyer: 900,
+        charges: 50,
+        photo: "maison-terrasse.png"
+      },
+      {
+        id: 3,
+        titre: "Studio cosy proche du centre",
+        commune: "Mamoudzou",
+        type: "STUDIO",
+        surface: 28,
+        pieces: 1,
+        loyer: 450,
+        charges: 30,
+        photo: "studio-centre.png"
+      },
+      {
+        id: 4,
+        titre: "Appartement avec vue dégagée",
+        commune: "Koungou",
+        type: "APPARTEMENT",
+        surface: 54,
+        pieces: 2,
+        loyer: 580,
+        charges: 40,
+        photo: "appartement-vue.png"
+      },
+      {
+        id: 5,
+        titre: "Maison avec jardin",
+        commune: "Dembeni",
+        type: "MAISON",
+        surface: 100,
+        pieces: 4,
+        loyer: 1000,
+        charges: 50,
+        photo: "maison-jardin.png"
+      },
+      {
+        id: 6,
+        titre: "Studio lumineux et fonctionnel",
+        commune: "Chirongui",
+        type: "STUDIO",
+        surface: 32,
+        pieces: 1,
+        loyer: 420,
+        charges: 30,
+        photo: "studio-lumineux.png"
+      },
+      {
+        id: 7,
+        titre: "Appartement au cœur de la commune",
+        commune: "Tsingoni",
+        type: "APPARTEMENT",
+        surface: 60,
+        pieces: 3,
+        loyer: 650,
+        charges: 40,
+        photo: "appartement-balcon.png"
+      },
+      {
+        id: 8,
+        titre: "Maison avec terrasse couverte",
+        commune: "Bandrele",
+        type: "MAISON",
+        surface: 85,
+        pieces: 4,
+        loyer: 850,
+        charges: 40,
+        photo: "maison-terrasse.png"
+      },
+      {
+        id: 9,
+        titre: "Studio pratique et chaleureux",
+        commune: "Koungou",
+        type: "STUDIO",
+        surface: 25,
+        pieces: 1,
+        loyer: 390,
+        charges: 30,
+        photo: "studio-centre.png"
+      },
+      {
+        id: 10,
+        titre: "Appartement dans un cadre verdoyant",
+        commune: "Dembeni",
+        type: "APPARTEMENT",
+        surface: 58,
+        pieces: 2,
+        loyer: 600,
+        charges: 40,
+        photo: "appartement-vue.png"
+      },
+      {
+        id: 11,
+        titre: "Maison familiale et son jardin",
+        commune: "Chirongui",
+        type: "MAISON",
+        surface: 95,
+        pieces: 4,
+        loyer: 920,
+        charges: 50,
+        photo: "maison-jardin.png"
+      },
+      {
+        id: 12,
+        titre: "Studio agréable et bien agencé",
+        commune: "Bandrele",
+        type: "STUDIO",
+        surface: 30,
+        pieces: 1,
+        loyer: 430,
+        charges: 30,
+        photo: "studio-lumineux.png"
+      }
+    ];
+
+    const types = {
+      APPARTEMENT: "Appartement",
+      MAISON: "Maison",
+      STUDIO: "Studio"
+    };
+
+    const communes = {
+      Dembeni: "Dembéni",
+      Bandrele: "Bandrélé"
+    };
+
+    const champCommune = document.getElementById("commune");
+    const champType = document.getElementById("type");
+    const champBudget = document.getElementById("budget");
+
+    const liste = document.getElementById("liste-annonces");
+    const modele = document.getElementById("modele-annonce");
+    const compteur = document.getElementById("nombre-annonces");
+    const messageVide = document.getElementById("aucun-resultat");
+    const resume = document.getElementById("resume-pagination");
+    const pagination = document.getElementById("pagination");
+
+    let pageActuelle = 1;
+    const nombreParPage = 6;
+
+    const formatPrix = new Intl.NumberFormat("fr-FR", {
+      style: "currency",
+      currency: "EUR",
+      maximumFractionDigits: 0
+    });
+
+    function obtenirResultats() {
+      const budgetSaisi = champBudget.value.trim();
+      const budget = Number(budgetSaisi);
+
+      return logements.filter(function (logement) {
+        const totalMensuel = logement.loyer + logement.charges;
+
+        return (
+          (
+            champCommune.value === "" ||
+            logement.commune === champCommune.value
+          ) &&
+          (
+            champType.value === "" ||
+            logement.type === champType.value
+          ) &&
+          (
+            budgetSaisi === "" ||
+            totalMensuel <= budget
+          )
+        );
+      });
+    }
+
+    function creerCarte(logement) {
+      const carte = modele.content.cloneNode(true);
+      const lien = "detail-logement.html?id=" + logement.id;
+
+      const photo = carte.querySelector(".ca-catalog-photo");
+      photo.src = "../assets/images/" + logement.photo;
+      photo.alt = logement.titre;
+
+      carte.querySelector(".ca-catalog-photo-link").href = lien;
+
+      const titre = carte.querySelector(".ca-catalog-title-link");
+      titre.textContent = logement.titre;
+      titre.href = lien;
+
+      carte.querySelector(".ca-property-type").textContent =
+        types[logement.type];
+
+      carte.querySelector(".ca-catalog-commune").textContent =
+        communes[logement.commune] || logement.commune;
+
+      carte.querySelector(".ca-catalog-surface").textContent =
+        logement.surface + " m²";
+
+      carte.querySelector(".ca-catalog-pieces").textContent =
+        logement.pieces + (logement.pieces === 1 ? " pièce" : " pièces");
+
+      carte.querySelector(".ca-catalog-price strong").textContent =
+        formatPrix.format(logement.loyer + logement.charges) + " / mois";
+
+      carte.querySelector(".ca-catalog-discover").href = lien;
+
+      carte.querySelector(".ca-favorite").setAttribute(
+        "aria-label",
+        "Se connecter pour ajouter aux favoris : " + logement.titre
+      );
+
+      return carte;
+    }
+
+    function ajouterBouton(texte, page, desactive, actif, libelle) {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "ca-catalog-page-button";
+      bouton.textContent = texte;
+      bouton.disabled = desactive;
+
+      if (libelle) {
+        bouton.setAttribute("aria-label", libelle);
+      }
+
+      if (actif) {
+        bouton.classList.add("is-active");
+        bouton.setAttribute("aria-current", "page");
+      }
+
+      bouton.addEventListener("click", function () {
+        pageActuelle = page;
+        afficherAnnonces();
+      });
+
+      pagination.append(bouton);
+    }
+
+    function afficherAnnonces() {
+      const resultats = obtenirResultats();
+      const total = resultats.length;
+      const nombrePages = Math.max(1, Math.ceil(total / nombreParPage));
+
+      pageActuelle = Math.min(pageActuelle, nombrePages);
+
+      const debut = (pageActuelle - 1) * nombreParPage;
+
+      liste.replaceChildren();
+
+      resultats
+        .slice(debut, debut + nombreParPage)
+        .forEach(function (logement) {
+          liste.append(creerCarte(logement));
+        });
+
+      compteur.textContent =
+        total + (total === 1 ? " annonce" : " annonces");
+
+      messageVide.hidden = total !== 0;
+
+      resume.textContent = total === 0
+        ? "0 annonce"
+        : (
+            (debut + 1) +
+            "–" +
+            Math.min(debut + nombreParPage, total) +
+            " sur " +
+            total +
+            (total === 1 ? " annonce" : " annonces")
+          );
+
+      pagination.replaceChildren();
+
+      if (nombrePages <= 1) return;
+
+      ajouterBouton(
+        "← Précédent",
+        pageActuelle - 1,
+        pageActuelle === 1,
+        false,
+        "Page précédente"
+      );
+
+      for (let page = 1; page <= nombrePages; page++) {
+        ajouterBouton(
+          String(page),
+          page,
+          false,
+          page === pageActuelle,
+          "Page " + page
+        );
+      }
+
+      ajouterBouton(
+        "Suivant →",
+        pageActuelle + 1,
+        pageActuelle === nombrePages,
+        false,
+        "Page suivante"
+      );
+    }
+
+    function actualiserFiltres() {
+      pageActuelle = 1;
+      afficherAnnonces();
+    }
+
+    // Reprendre les critères transmis depuis l’accueil.
+    const parametres = new URLSearchParams(window.location.search);
+
+    const communeDemandee = parametres.get("commune");
+    const typeDemande = parametres.get("type");
+    const budgetDemande = parametres.get("budget");
+
+    if (
+      Array.from(champCommune.options).some(function (option) {
+        return option.value === communeDemandee;
+      })
+    ) {
+      champCommune.value = communeDemandee;
+    }
+
+    if (
+      Array.from(champType.options).some(function (option) {
+        return option.value === typeDemande;
+      })
+    ) {
+      champType.value = typeDemande;
+    }
+
+    if (
+      budgetDemande !== null &&
+      budgetDemande.trim() !== "" &&
+      Number.isFinite(Number(budgetDemande)) &&
+      Number(budgetDemande) >= 0
+    ) {
+      champBudget.value = budgetDemande;
+    }
+
+    champCommune.addEventListener("change", actualiserFiltres);
+    champType.addEventListener("change", actualiserFiltres);
+
+    champBudget.addEventListener("input", function () {
+      if (champBudget.validity.valid) {
+        actualiserFiltres();
+      }
+    });
+
+    afficherAnnonces();
+  </script>
+
+</body>
+</html>
