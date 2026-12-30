@@ -470,13 +470,13 @@ Le projet est développé en suivant les phases ci-dessous. Chaque phase produit
 
 | Phase | Livrable | Dossier | Statut |
 |---|---|---|---|
-| 1. Analyse des besoins | Tableau des besoins priorisés selon MoSCoW | `Analyse/` | À faire |
-| 2. Conception des données | Dictionnaire des données, MCD et MLD | `Conception/` | À faire |
-| 3. Maquettage | Maquettes HTML/CSS/Bootstrap, avec JavaScript si nécessaire | `Conception/maquettes/` | À faire |
-| 4. Création de la base de données | Scripts SQL de création et d’insertion | `app/base_de_donnees/` | À faire |
-| 5. Développement | Application PHP MVC et accès aux données avec PDO | `app/` | À faire |
-| 6. Tests | Scénarios de test manuels et vérification des règles de gestion | `Tests/` | À faire |
-| 7. Déploiement | Procédure de mise en ligne et plan de retour arrière | `Deploiement/` | À faire |
+| 1. Analyse des besoins | Tableau des besoins priorisés selon MoSCoW | `Analyse/` | Fait |
+| 2. Conception des données | Dictionnaire des données, MCD et MLD | `Conception/` | Fait |
+| 3. Maquettage | Maquettes HTML/CSS/Bootstrap, avec JavaScript si nécessaire | `Conception/maquettes/` | Fait |
+| 4. Création de la base de données | Scripts SQL de création et d’insertion | `app/base_de_donnees/` | Fait |
+| 5. Développement | Application PHP MVC et accès aux données avec PDO | `app/` | Fait |
+| 6. Tests | Scénarios de test manuels et vérification des règles de gestion | `Tests/` | Fait |
+| 7. Déploiement | Procédure de mise en ligne et plan de retour arrière | `Deploiement/` | Fait |
 | 8. Documentation et soutenance | Support de présentation | `Documentation/` | À faire |
 
 Chaque phase s’appuie sur la précédente :
