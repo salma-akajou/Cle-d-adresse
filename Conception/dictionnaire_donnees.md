@@ -91,7 +91,7 @@ Ces règles ne peuvent pas toutes être exprimées directement dans le schéma r
 - Un logement ne peut pas avoir deux visites CONFIRMEE au même instant ; un membre non plus.
 - Le passage au statut REFUSEE nécessite un motif, et une demande REFUSEE ne peut plus être confirmée.
 - Le passage au statut EFFECTUEE est réservé à l'administrateur, après l'heure prévue de la visite ; une demande EFFECTUEE n'est plus modifiable.
-- Un membre peut supprimer ses demandes EN_ATTENTE ou ses visites CONFIRMEE à venir ; l'administrateur peut supprimer toute demande ou visite qui ne pourra pas avoir lieu.
+- Un membre peut supprimer ses demandes EN_ATTENTE ; pour une visite déjà CONFIRMEE, il contacte l'agence par téléphone. L'administrateur peut supprimer toute demande ou visite qui ne pourra pas avoir lieu.
 - Un logement associé à au moins une demande de visite ne peut pas être supprimé ; seul un changement de statut (LOUE, RETIRE) est possible.
 - La commune d'un logement est choisie parmi les 17 communes de Mayotte (Acoua, Bandraboua, Bandrélé, Boueni, Chiconi, Chirongui, Dembéni, Dzaoudzi, Kani-Kéli, Koungou, Mamoudzou, M'Tsamboro, M'Tsangamouji, Ouangani, Pamandzi, Sada, Tsingoni).
 - La suppression d'un logement supprimable entraîne la suppression de ses photos et de ses favoris.

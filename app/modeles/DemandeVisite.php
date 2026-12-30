@@ -114,7 +114,7 @@ class DemandeVisite
         $stmt = $pdo->prepare(
             'SELECT d.*,
                     l.titre, l.type, l.commune, l.adresse, l.surface, l.nb_pieces,
-                    l.loyer_hors_charges, l.charges_mensuelles,
+                    l.loyer_hors_charges, l.charges_mensuelles, l.statut AS logement_statut,
                     (SELECT chemin FROM PHOTO WHERE logement_id = l.id AND est_principale = 1 LIMIT 1) AS photo_principale,
                     u.nom AS membre_nom, u.prenom AS membre_prenom, u.email AS membre_email, u.telephone AS membre_telephone
              FROM DEMANDE_VISITE d

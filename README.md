@@ -60,7 +60,6 @@ En complément des fonctionnalités publiques, le membre peut :
 - Consulter la date et l’heure confirmées par l’agence.
 - Consulter le motif de refus d’une demande.
 - Supprimer ses demandes en attente.
-- Supprimer ses visites confirmées avant leur début.
 - Modifier ses coordonnées et son mot de passe.
 - Se déconnecter.
 
@@ -272,7 +271,7 @@ Le statut « Annulée » n’est pas utilisé.
 
 Une action « Supprimer » est prévue :
 
-- Le membre peut supprimer uniquement ses propres demandes en attente ou ses visites confirmées à venir.
+- Le membre peut supprimer uniquement ses propres demandes en attente. Pour annuler une visite déjà confirmée, il contacte l’agence par téléphone.
 - L’administrateur peut supprimer une demande ou une visite qui ne pourra pas avoir lieu.
 - Les visites effectuées sont conservées dans l’historique.
 
@@ -416,7 +415,7 @@ Une seule page de connexion est prévue. Après authentification, le membre acc�
 - Un membre ne peut pas avoir deux visites confirmées au même instant.
 - Le refus d’une demande nécessite un motif.
 - Le membre consulte uniquement ses propres demandes.
-- Le membre peut supprimer ses demandes en attente ou ses visites confirmées avant leur début.
+- Le membre peut supprimer ses demandes en attente ; pour une visite déjà confirmée, il contacte l’agence par téléphone.
 - L’administrateur peut supprimer les demandes ou visites qui ne pourront pas avoir lieu.
 - Toute suppression nécessite une confirmation.
 - Une demande supprimée disparaît des deux espaces.
@@ -442,7 +441,6 @@ Une seule page de connexion est prévue. Après authentification, le membre acc�
 - Hachage des mots de passe.
 - Utilisation de requêtes préparées avec PDO.
 - Contrôle des rôles et de la propriété des demandes et favoris.
-- Protection des formulaires contre les requêtes non autorisées (CSRF).
 - Échappement des contenus affichés pour prévenir les injections de scripts (XSS).
 - Vérification du type et de la taille des photos envoyées.
 - Accès aux demandes existantes limité au membre concerné et à l’administrateur.

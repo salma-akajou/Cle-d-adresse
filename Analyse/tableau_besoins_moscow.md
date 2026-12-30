@@ -23,12 +23,12 @@ Ce tableau priorise les besoins fonctionnels de Clé d'Adresse selon la méthode
 | M10 | Vérifications à l'envoi et à la confirmation d'une demande (logement disponible, pas de doublon, pas de double visite confirmée au même instant pour le logement ou le membre) | Exigences explicites ; garantissent des demandes et visites cohérentes. |
 | M11 | Gestion des logements par l'administrateur (ajout, modification, photos, statut disponible/loué/retiré) | L'agence doit pouvoir faire évoluer son offre sans intervention technique. |
 | M12 | Suppression d'un logement uniquement si aucune demande de visite associée | Exigence explicite ; protège l'historique des demandes. |
-| M13 | Suppression d'une demande ou d'une visite (par le membre si en attente/confirmée à venir, par l'administrateur si elle ne pourra pas avoir lieu), avec confirmation | Besoin explicite ; une demande supprimée disparaît des deux espaces. |
+| M13 | Suppression d'une demande (par le membre si en attente, par l'administrateur si elle ne pourra pas avoir lieu), avec confirmation | Besoin explicite ; une demande supprimée disparaît des deux espaces. |
 | M14 | Marquer une visite confirmée comme effectuée après le rendez-vous | Nécessaire pour clôturer l'historique des visites. |
 | M15 | Modification du profil membre (nom, prénom, e-mail, téléphone, mot de passe) | Besoin explicite ; garantit des coordonnées à jour pour organiser les visites. |
 | M16 | Liste des membres consultable par l'administrateur (coordonnées) | Nécessaire pour que l'agence puisse contacter les membres par téléphone. |
 | M17 | Email unique par compte | Exigence explicite de non-doublon des comptes. |
-| M18 | Sécurité de base : requêtes préparées (PDO), hachage des mots de passe, contrôle des rôles, protection CSRF et XSS | Exigences non négociables pour une application manipulant des comptes et des données personnelles. |
+| M18 | Sécurité de base : requêtes préparées (PDO), hachage des mots de passe, contrôle des rôles, protection XSS | Exigences non négociables pour une application manipulant des comptes et des données personnelles. |
 
 ## Should have
 

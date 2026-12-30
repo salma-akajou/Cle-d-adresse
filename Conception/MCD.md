@@ -25,7 +25,7 @@ Notation Merise. Basé sur le [dictionnaire de données](dictionnaire_donnees.md
 | titre | Chaîne de caractères |
 | description | Texte |
 | type | Énumération |
-| commune | Chaîne de caractères |
+| commune | Énumération |
 | adresse | Chaîne de caractères |
 | surface | Décimal |
 | nb_pieces | Entier |

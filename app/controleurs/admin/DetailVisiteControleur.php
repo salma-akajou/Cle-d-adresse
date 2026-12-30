@@ -29,7 +29,9 @@ class DetailVisiteControleur
                 $dateVisite = $_POST['date_visite'] ?? '';
                 $heureVisite = $_POST['heure_visite'] ?? '';
 
-                if ($dateVisite === '' || $heureVisite === '') {
+                if ($demande['logement_statut'] !== 'DISPONIBLE') {
+                    $erreursConfirmation['general'] = 'Ce logement n’est plus disponible : refusez la demande au lieu de la confirmer.';
+                } elseif ($dateVisite === '' || $heureVisite === '') {
                     $erreursConfirmation['general'] = 'La date et l’heure de la visite sont obligatoires.';
                 } elseif (strtotime($dateVisite . ' ' . $heureVisite) <= time()) {
                     $erreursConfirmation['general'] = 'Choisissez une date et une heure à venir.';

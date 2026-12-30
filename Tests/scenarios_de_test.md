@@ -40,13 +40,12 @@ Chaque ligne se teste à la main dans le navigateur : on suit les étapes, on co
 | M9 | Consulter mes demandes de visite | Aller sur « Mes visites » | Liste des demandes de ce membre uniquement, avec leur statut | OK |
 | M10 | Consulter le détail d'une visite | Ouvrir une demande depuis la liste | Logement, date demandée, statut et, si confirmée, date et heure du rendez-vous s'affichent | OK |
 | M11 | Supprimer une demande en attente | Depuis le détail, supprimer la demande | Demande supprimée de la liste | OK |
-| M12 | Supprimer une visite confirmée à venir | Depuis le détail d'une visite confirmée non encore passée, supprimer | Visite supprimée | OK |
-| M13 | Supprimer une visite déjà effectuée | Essayer de supprimer une visite au statut « Effectuée » | Action non proposée, refusée aussi côté serveur | OK |
-| M14 | Consulter la demande d'un autre membre | Modifier l'URL pour viser l'id d'une demande qui n'est pas la sienne | Demande introuvable ou accès refusé | OK |
-| M15 | Modifier mes informations | Changer nom, prénom, e-mail ou téléphone, enregistrer | Informations mises à jour | OK |
-| M16 | Changer mon mot de passe | Saisir l'ancien mot de passe et un nouveau, enregistrer | Mot de passe modifié, reconnexion possible avec le nouveau | OK |
-| M17 | Changer mon mot de passe avec le mauvais mot de passe actuel | Saisir un mauvais mot de passe actuel | Message d'erreur, mot de passe inchangé | OK |
-| M18 | Accès admin refusé à un membre | Un membre (non administrateur) essaie d'ouvrir une page `admin/...` | Redirection, accès refusé | OK |
+| M12 | Supprimer une visite confirmée ou effectuée | Essayer de supprimer une demande au statut « Confirmée » ou « Effectuée » | Action non proposée ; pour annuler une visite confirmée, le membre contacte l'agence par téléphone | OK |
+| M13 | Consulter la demande d'un autre membre | Modifier l'URL pour viser l'id d'une demande qui n'est pas la sienne | Demande introuvable ou accès refusé | OK |
+| M14 | Modifier mes informations | Changer nom, prénom, e-mail ou téléphone, enregistrer | Informations mises à jour | OK |
+| M15 | Changer mon mot de passe | Saisir l'ancien mot de passe et un nouveau, enregistrer | Mot de passe modifié, reconnexion possible avec le nouveau | OK |
+| M16 | Changer mon mot de passe avec le mauvais mot de passe actuel | Saisir un mauvais mot de passe actuel | Message d'erreur, mot de passe inchangé | OK |
+| M17 | Accès admin refusé à un membre | Un membre (non administrateur) essaie d'ouvrir une page `admin/...` | Redirection, accès refusé | OK |
 
 ## 3. Administrateur
 
@@ -92,11 +91,11 @@ Chaque ligne se teste à la main dans le navigateur : on suit les étapes, on co
 | R8 | La confirmation nécessite une date et une heure exactes à venir | Voir A14 | OK |
 | R9 | Un logement ou un membre ne peut pas avoir deux visites confirmées au même instant | Voir A15, A16 | OK |
 | R10 | Le refus d'une demande nécessite un motif | Voir A17, A18 | OK |
-| R11 | Le membre consulte uniquement ses propres demandes et favoris | Voir M4, M14 | OK |
-| R12 | Le membre peut supprimer ses demandes en attente ou ses visites confirmées avant leur début | Voir M11, M12, M13 | OK |
+| R11 | Le membre consulte uniquement ses propres demandes et favoris | Voir M4, M13 | OK |
+| R12 | Le membre peut supprimer ses demandes en attente ; pour une visite confirmée, il contacte l'agence par téléphone | Voir M11, M12 | OK |
 | R13 | L'administrateur peut supprimer les demandes ou visites qui ne pourront pas avoir lieu | Voir A22, A23 | OK |
 | R14 | Seul l'administrateur peut marquer une visite confirmée comme effectuée, après l'heure prévue | Voir A20, A21 | OK |
-| R15 | Les visites effectuées sont conservées et ne peuvent plus être modifiées ou supprimées | Voir M13, A23 | OK |
+| R15 | Les visites effectuées sont conservées et ne peuvent plus être modifiées ou supprimées | Voir M12, A23 | OK |
 | R16 | Une demande refusée ne peut pas être confirmée ensuite | Voir A19 | OK |
 | R17 | Un logement associé à une demande ne peut pas être supprimé | Voir A9 | OK |
-| R18 | Les pages d'administration sont réservées à l'administrateur | Voir V7, M18 | OK |
+| R18 | Les pages d'administration sont réservées à l'administrateur | Voir V7, M17 | OK |
