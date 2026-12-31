@@ -475,7 +475,7 @@ Le projet est développé en suivant les phases ci-dessous. Chaque phase produit
 | 5. Développement | Application PHP MVC et accès aux données avec PDO | `app/` | Fait |
 | 6. Tests | Scénarios de test manuels et vérification des règles de gestion | `Tests/` | Fait |
 | 7. Déploiement | Procédure de mise en ligne et plan de retour arrière | `Deploiement/` | Fait |
-| 8. Documentation et soutenance | Support de présentation | `Documentation/` | Fait |
+| 8. Documentation et soutenance | Support de présentation | `Documentation/` | À faire |
 
 Chaque phase s’appuie sur la précédente :
 
@@ -557,3 +557,5 @@ Les dossiers sont organisés de la manière suivante :
 ## État du projet
 
 Les fonctionnalités présentées dans ce document constituent le périmètre prévu de l’application.
+
+L’analyse, la conception des données, les maquettes, la base de données, le développement, les tests et le déploiement sont réalisés. La documentation et la soutenance restent à réaliser.
